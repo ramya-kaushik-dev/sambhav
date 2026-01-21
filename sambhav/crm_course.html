@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM with AI (Voice/Non-Voice) Course - Sambhav Foundation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .course-modules-container {
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .track-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .track-btn {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .track-btn.active,
+        .track-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .course-modules {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: none;
+            /* Hidden by default */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .course-modules.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .module-card {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 0;
+        }
+
+        .module-card:last-child {
+            border-bottom: none;
+        }
+
+        .module-title {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-content ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .module-content li {
+            position: relative;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .module-content li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .program-objective {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-separator {
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .section-separator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .section-separator span {
+            background: #0f172a;
+            padding: 0 20px;
+            position: relative;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Sambhav</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="sam.html">Home</a></li>
+                <li><a href="sam.html#about">About Us</a></li>
+                <li><a href="sam.html#courses">Courses</a></li>
+                <li><a href="sam.html#facilities">Facilities</a></li>
+                <li><a href="sam.html#enrollment">Enrollment</a></li>
+                <li><a href="sam.html#contact" class="btn-nav">Contact Us</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 450px; padding-bottom: 140px;">
+        <div class="container hero-content">
+            <p class="hero-subtitle">Beginner to Intermediate Level</p>
+            <h1 class="hero-title" style="font-size: 48px;">CRM with AI (Voice/Non-Voice)</h1>
+            <p class="hero-desc">
+                Master Customer Relationship Management with specialization in both Voice (Communication) and Non-Voice
+                (Chat/Email) operations, enhanced by AI tools.
+            </p>
+            <div
+                style="margin-top: 20px; font-weight: 600; color: var(--secondary-color); background: rgba(255,255,255,0.6); display: inline-block; padding: 10px 20px; border-radius: 50px;">
+                Total Duration: 4 Months
+            </div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+
+            <div class="course-modules-container">
+
+                <div class="track-selector">
+                    <button class="track-btn active" onclick="switchTrack('voice')"><ion-icon
+                            name="mic-outline"></ion-icon> CRM Voice Process</button>
+                    <button class="track-btn" onclick="switchTrack('non-voice')"><ion-icon
+                            name="chatbox-ellipses-outline"></ion-icon> CRM Non-Voice Process</button>
+                </div>
+
+                <!-- Voice Track Content -->
+                <div id="voice-track" class="course-modules active">
+                    <div class="program-objective">
+                        <h3 style="margin-bottom: 10px;">CRM Voice Process Objective</h3>
+                        <p>To develop superior oral communication and listening skills necessary for handling customer
+                            calls effectively. This track focuses on phonetics, fluency, situational conversations, and
+                            voice operations management.</p>
+                    </div>
+
+                    <h2 style="text-align: center; margin: 40px 0 20px;">Voice Process Syllabus</h2>
+
+                    <!-- Voice Modules -->
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="text-outline"></ion-icon> Module 1: Fundamentals of
+                            English Grammar</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Parts of Speech (Nouns, Pronouns, Verbs, Adjectives, Adverbs)</li>
+                                <li>Articles, Determiners & Prepositions</li>
+                                <li>Tenses (Present, Past, Future – Simple, Continuous, Perfect)</li>
+                                <li>Subject–Verb Agreement</li>
+                                <li>Sentence Structure (Simple, Compound, Complex)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="musical-note-outline"></ion-icon> Module 2: Phonetics &
+                            Pronunciation</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Introduction to Phonetics & IPA</li>
+                                <li>Vowel Sounds (Short, Long, Diphthongs)</li>
+                                <li>Consonant Sounds & Articulation</li>
+                                <li>Stress, Intonation & Accent Neutralization</li>
+                                <li>Pronunciation Practice with Common Words</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="book-outline"></ion-icon> Module 3: Reading Skills</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Reading Styles (Scanning, Skimming, Detailed Reading)</li>
+                                <li>Vocabulary Building Techniques</li>
+                                <li>Active Reading Strategies</li>
+                                <li>Comprehension & Interpretation Skills</li>
+                                <li>Workplace Reading (Emails, Notices, Instructions)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="ear-outline"></ion-icon> Module 4: Listening Skills
+                        </h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Basics of Effective Listening</li>
+                                <li>Understanding Different Accents</li>
+                                <li>Listening for Gist & Specific Information</li>
+                                <li>Workplace Audio & Call Listening Practice</li>
+                                <li>Note-Taking from Audio Content</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="mic-outline"></ion-icon> Module 5: Oral Communication
+                            Skills</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Verbal Communication Basics</li>
+                                <li>Fluency & Confidence Building</li>
+                                <li>Pronunciation & Clarity in Speech</li>
+                                <li>Conversation Etiquette & Politeness</li>
+                                <li>Public Speaking & Role Plays</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="people-outline"></ion-icon> Module 6: Situational &
+                            Customer Conversations</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Everyday Situational Conversations</li>
+                                <li>Customer Interaction Scenarios</li>
+                                <li>Handling Queries & Complaints</li>
+                                <li>Professional Telephone Etiquette</li>
+                                <li>Role Plays for CRM Voice Processes</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="create-outline"></ion-icon> Module 7: Writing Skills
+                        </h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Sentence & Paragraph Writing</li>
+                                <li>Email Writing (Formal & Informal)</li>
+                                <li>Report & Documentation Basics</li>
+                                <li>Common Workplace Writing Errors</li>
+                                <li>Grammar & Formatting Practice</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="headset-outline"></ion-icon> Module 8: CRM Voice
+                            Operations & Workplace Readiness</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Making Outbound Customer Calls</li>
+                                <li>Call Flow, Scripts & Call Closing</li>
+                                <li>Managing Work to Meet Targets</li>
+                                <li>Time Management & Productivity</li>
+                                <li>Health, Safety & Workplace Security</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Non-Voice Track Content -->
+                <div id="non-voice-track" class="course-modules">
+                    <div class="program-objective">
+                        <h3 style="margin-bottom: 10px;">CRM Non-Voice Process Objective</h3>
+                        <p>To master written communication and digital interaction skills for email, chat, and social
+                            media support. This track emphasizes business writing, ticketing tools, compliance, and
+                            accurate documentation.</p>
+                    </div>
+
+                    <h2 style="text-align: center; margin: 40px 0 20px;">Non-Voice Process Syllabus</h2>
+
+                    <!-- Non-Voice Modules -->
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="file-tray-outline"></ion-icon> Module 1: Introduction
+                            to CRM & Non-Voice Operations</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Overview of CRM and Non-Voice Processes</li>
+                                <li>Roles & Responsibilities in Non-Voice Support</li>
+                                <li>Types of Non-Voice Channels (Email, Chat, Social Media, Tickets)</li>
+                                <li>Customer Lifecycle & Service Expectations</li>
+                                <li>Work Ethics & Professional Standards</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="pencil-outline"></ion-icon> Module 2: Business
+                            Communication – Written Skills</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Fundamentals of Business Writing</li>
+                                <li>Email Writing (Formal, Semi-Formal, Professional Tone)</li>
+                                <li>Grammar, Sentence Structure & Clarity</li>
+                                <li>Vocabulary Building for Customer Communication</li>
+                                <li>Avoiding Common Writing Errors</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="chatbubbles-outline"></ion-icon> Module 3: Non-Voice
+                            Customer Interaction Handling</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Email Handling Process & SLAs</li>
+                                <li>Chat Support Etiquette & Response Techniques</li>
+                                <li>Ticketing Systems & Case Management</li>
+                                <li>Handling Customer Queries & Requests</li>
+                                <li>Escalation Handling in Non-Voice Processes</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="star-outline"></ion-icon> Module 4: Customer Experience
+                            & Quality Management</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Understanding Customer Expectations</li>
+                                <li>Empathy & Professional Tone in Writing</li>
+                                <li>Quality Parameters & Audit Guidelines</li>
+                                <li>Customer Satisfaction & Retention Techniques</li>
+                                <li>Managing Difficult Customers (Non-Voice)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="desktop-outline"></ion-icon> Module 5: Tools,
+                            Technology & Documentation</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>CRM Tools & Dashboards</li>
+                                <li>Email Management & Ticketing Tools</li>
+                                <li>Knowledge Base & SOP Usage</li>
+                                <li>Documentation & Reporting Standards</li>
+                                <li>Data Accuracy & Record Maintenance</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="lock-closed-outline"></ion-icon> Module 6: Compliance,
+                            Data Security & Process Control</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Data Privacy & Confidentiality</li>
+                                <li>Information Security in Non-Voice Operations</li>
+                                <li>Compliance Policies & Industry Regulations</li>
+                                <li>Process Adherence & Risk Management</li>
+                                <li>Professional Conduct & Workplace Ethics</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="timer-outline"></ion-icon> Module 7: Workplace
+                            Readiness & Productivity Skills</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Time Management & Multi-Tasking</li>
+                                <li>Meeting SLAs & Productivity Targets</li>
+                                <li>Team Collaboration & Professional Behavior</li>
+                                <li>Stress Management & Work Discipline</li>
+                                <li>Career Growth in CRM Non-Voice Roles</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <h3 class="module-title"><ion-icon name="briefcase-outline"></ion-icon> Module 8: Employability
+                            & Career Development</h3>
+                        <div class="module-content">
+                            <ul>
+                                <li>Resume Building for CRM Roles</li>
+                                <li>Interview Preparation (HR & Process)</li>
+                                <li>Workplace Communication & Email Etiquette</li>
+                                <li>Career Opportunities in CRM / BPO / KPO</li>
+                                <li>Continuous Learning & Skill Enhancemen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; text-align: center;">
+                    <a href="sam.html#enrollment" class="btn btn-primary"
+                        style="padding: 15px 40px; font-size: 18px;">Enroll Now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Sambhav</h3>
+                    <p>Empowering the next generation of tech leaders.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="sam.html">Home</a></li>
+                        <li><a href="sam.html#about">About</a></li>
+                        <li><a href="sam.html#courses">Courses</a></li>
+                    </ul>
+                </div>
+                <!-- ... existing footer content ... -->
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sambhav Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTrack(trackType) {
+            // Remove active class from buttons
+            document.querySelectorAll('.track-btn').forEach(btn => btn.classList.remove('active'));
+            // Remove active class from content sections
+            document.querySelectorAll('.course-modules').forEach(content => content.classList.remove('active'));
+
+            // Add active class to clicked button
+            const clickedBtn = Array.from(document.querySelectorAll('.track-btn')).find(btn =>
+                (trackType === 'voice' && btn.innerText.includes('Voice Process')) ||
+                (trackType === 'non-voice' && btn.innerText.includes('Non-Voice Process'))
+            );
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            // Show selected content
+            if (trackType === 'voice') {
+                document.getElementById('voice-track').classList.add('active');
+            } else {
+                document.getElementById('non-voice-track').classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

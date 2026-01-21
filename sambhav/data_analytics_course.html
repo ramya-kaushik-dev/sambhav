@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analytics Course - Sambhav Foundation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .course-modules {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .module-card {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 0;
+        }
+
+        .module-card:last-child {
+            border-bottom: none;
+        }
+
+        .module-title {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-content ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .module-content li {
+            position: relative;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .module-content li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .activity-box {
+            background: rgba(249, 115, 22, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary-color);
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .learning-outcome-box {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--text-color);
+        }
+
+        .learning-outcome-box h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .program-objective {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Sambhav</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="sam.html">Home</a></li>
+                <li><a href="sam.html#about">About Us</a></li>
+                <li><a href="sam.html#courses">Courses</a></li>
+                <li><a href="sam.html#facilities">Facilities</a></li>
+                <li><a href="sam.html#enrollment">Enrollment</a></li>
+                <li><a href="sam.html#contact" class="btn-nav">Contact Us</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 400px; padding-bottom: 120px;">
+        <div class="container hero-content">
+            <p class="hero-subtitle">Beginner to Intermediate Level</p>
+            <h1 class="hero-title" style="font-size: 48px;">Data Analytics</h1>
+            <p class="hero-desc">
+                Uncover insights from data and drive business decisions with hands-on projects using Excel, Power BI,
+                and more.
+            </p>
+            <div
+                style="margin-top: 20px; font-weight: 600; color: var(--secondary-color); background: rgba(255,255,255,0.6); display: inline-block; padding: 10px 20px; border-radius: 50px;">
+                Total Duration: 4 Months
+            </div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="course-modules">
+
+                <!-- Program Objective -->
+                <div class="program-objective">
+                    <h3 style="margin-bottom: 10px;">Program Objective</h3>
+                    <p>To equip learners with comprehensive data analytics skills, enabling them to collect, clean,
+                        analyze, and visualize data effectively. The course prepares students for real-world scenarios
+                        through practical projects and career readiness training.</p>
+                </div>
+
+                <h2 style="text-align: center; margin: 40px 0 20px;">Detailed Syllabus</h2>
+
+                <!-- Module 1 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="school-outline"></ion-icon> Module 1: Course Orientation &
+                        Workplace Readiness</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Course Overview, Objectives & Learning Modes</li>
+                            <li>SAHI Platform, Job Aadhar & Portfolio Building</li>
+                            <li>Professional Behaviour & Workplace Conduct</li>
+                            <li>Personal Grooming, Hygiene & First Impressions</li>
+                            <li>Work Ethics, Responsibility & Accountability</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="desktop-outline"></ion-icon> Module 2: Foundational Digital
+                        & Productivity Skills</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>MS Excel Basics & Interface</li>
+                            <li>Typing Skills (Speed & Accuracy)</li>
+                            <li>Time Management & Task Prioritisation</li>
+                            <li>Google Calendar & Scheduling Tools</li>
+                            <li>Record Maintenance & Documentation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="analytics-outline"></ion-icon> Module 3: Introduction to
+                        Data Analytics</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Fundamentals of Data Analytics</li>
+                            <li>Role & Responsibilities of a Data Analyst</li>
+                            <li>Types of Data (Structured & Unstructured)</li>
+                            <li>Data Sources & Data Collection Methods</li>
+                            <li>Importance of Data-Driven Decision Making</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="grid-outline"></ion-icon> Module 4: Data Collection,
+                        Cleaning & Excel Fundamentals</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Data Collection Techniques</li>
+                            <li>Data Cleaning & Pre-Processing</li>
+                            <li>Excel Cell References (Relative, Absolute, Mixed)</li>
+                            <li>Basic Excel Functions (Text, Number, Date)</li>
+                            <li>Data Quality Assessment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="bar-chart-outline"></ion-icon> Module 5: Advanced Excel for
+                        Data Analysis</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Data Sorting, Filtering & Validation</li>
+                            <li>Pivot Tables & What-If Analysis</li>
+                            <li>Charts, Conditional Formatting & Dashboards</li>
+                            <li>Power Query & Data Transformation</li>
+                            <li>Advanced Excel Projects & Reporting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="people-outline"></ion-icon> Module 6: Business
+                        Communication & Soft Skills</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Effective Communication & Active Listening</li>
+                            <li>Body Language & Professional Etiquette</li>
+                            <li>Daily English Conversations & Workplace English</li>
+                            <li>Resume Writing & Interview Skills</li>
+                            <li>Team Communication & Organisational Behaviour</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="pie-chart-outline"></ion-icon> Module 7: Power BI & Data
+                        Visualization</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Introduction to Power BI & Interface Navigation</li>
+                            <li>Data Import, Power Query Editor & Modeling</li>
+                            <li>DAX Functions & Calculated Measures</li>
+                            <li>Filters, Slicers & Conditional Formatting</li>
+                            <li>Interactive Reports & Dashboards</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="briefcase-outline"></ion-icon> Module 8: Analytics Projects
+                        & Career Development</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Power BI Project Planning & Execution</li>
+                            <li>KPI Identification & Data Storytelling</li>
+                            <li>Publishing & Maintaining BI Reports</li>
+                            <li>Employability Skills & Career Readiness</li>
+                            <li>Reflection, Feedback & Final Assessment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Learning Outcome -->
+                <div class="learning-outcome-box">
+                    <h3><ion-icon name="medal-outline"></ion-icon> Learning Outcome</h3>
+                    <p>After completing this program, learners will be proficient in data analysis using Excel and Power
+                        BI, capable of cleaning, transforming, and visualizing data to derive actionable insights. They
+                        will also possess the soft skills and workplace readiness required to succeed as a Data Analyst.
+                    </p>
+                </div>
+
+                <div style="margin-top: 40px; text-align: center;">
+                    <a href="sam.html#enrollment" class="btn btn-primary"
+                        style="padding: 15px 40px; font-size: 18px;">Enroll Now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Sambhav</h3>
+                    <p>Empowering the next generation of tech leaders.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="sam.html">Home</a></li>
+                        <li><a href="sam.html#about">About</a></li>
+                        <li><a href="sam.html#courses">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="sam.html#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sambhav Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

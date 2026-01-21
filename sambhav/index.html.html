@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sambhav Foundation | AI/ML & Cyber Center</title>
+    
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;700&family=Syncopate:wght@400;700&display=swap');
+
+        :root {
+            --neon-orange: #ff6b35;
+            --neon-blue: #00f3ff;
+            --bg-dark: #050505;
+            --glass: rgba(20, 20, 25, 0.6);
+            --glass-border: rgba(255, 107, 53, 0.3);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Syncopate', sans-serif;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: var(--neon-orange); }
+        .cursor-outline {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(255, 107, 53, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        
+        /* Backgrounds */
+        .bg-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a0b00 0%, #000000 100%);
+        }
+        
+        /* Tech Grid Overlay */
+        .grid-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background-image: linear-gradient(rgba(255, 107, 53, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 107, 53, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle, black 40%, transparent 100%);
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-glass {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hero Typography Styles */
+        .hero-left-col {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .hero-left-col::before {
+            content: '';
+            position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+            background: linear-gradient(to bottom, var(--neon-orange), transparent);
+            box-shadow: 0 0 15px var(--neon-orange);
+        }
+        .text-liquid-neon {
+            background: linear-gradient(90deg, #ffffff 0%, var(--neon-orange) 20%, #ffffff 40%, var(--neon-orange) 60%, #ffffff 80%, var(--neon-orange) 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: liquidFlow 4s linear infinite;
+        }
+        @keyframes liquidFlow { to { background-position: 200% center; } }
+        .text-hollow {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+            position: relative;
+        }
+        .tech-tag {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.75rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: rgba(0, 243, 255, 0.1);
+            padding: 4px 12px;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+
+        /* Hero Carousel Styles (Keep separate from courses) */
+        .carousel-spotlight {
+            position: absolute; top: 50%; left: 75%; transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, transparent 70%);
+            filter: blur(80px); z-index: 0; pointer-events: none;
+        }
+        .carousel-scene {
+            perspective: 2000px; height: 500px;
+            display: flex; align-items: center; justify-content: center; overflow: visible;
+            transform: translateX(40px);
+        }
+        .carousel-stage {
+            position: relative; width: 240px; height: 420px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .carousel-panel {
+            position: absolute; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--neon-orange);
+            border-radius: 12px;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+            padding: 1.5rem; text-align: center;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.2);
+            overflow: hidden; opacity: 0.95; cursor: pointer; transition: all 0.3s;
+        }
+        .carousel-panel:hover { 
+            border-color: #fff; box-shadow: 0 0 30px rgba(255, 107, 53, 0.6);
+            transform: scale(1.05) translateZ(20px);
+        }
+        .carousel-panel img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; z-index: 0;
+            transition: opacity 0.3s;
+        }
+        .carousel-panel:hover img { opacity: 0.8; }
+        .carousel-content { position: relative; z-index: 10; width: 100%; text-shadow: 0 2px 5px rgba(0,0,0,1); }
+
+        /* Infinite Marquee Styles */
+        .infinite-scroll-container {
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            overflow: hidden;
+            width: 100%;
+            padding-bottom: 20px;
+        }
+        .infinite-scroll-track {
+            display: flex;
+            width: max-content;
+            gap: 5rem;
+            animation: scroll 35s linear infinite;
+            align-items: center;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+        .partner-icon {
+            height: 40px; width: auto; max-width: 150px; object-fit: contain;
+            filter: brightness(0) invert(1) opacity(0.6); transition: all 0.4s ease; cursor: pointer;
+        }
+        .partner-icon:hover { filter: none; opacity: 1; transform: scale(1.1); }
+
+        /* ========= NEW 3D PENTAGONAL CAROUSEL STYLES ========= */
+        .courses-section {
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .courses-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Carousel Layout */
+        .courses-carousel-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            perspective: 2000px;
+            height: 700px;
+            padding-top: 2rem;
+            z-index: 1;
+        }
+
+        .courses-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .course-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid var(--neon-orange);
+            background: rgba(0,0,0,0.6);
+            color: var(--neon-orange);
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .course-nav-btn.prev { left: 5%; }
+        .course-nav-btn.next { right: 5%; }
+
+        .course-nav-btn:hover {
+            background: var(--neon-orange);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-orange);
+        }
+
+        /* Card Styles Adapted for Dark Theme */
+        .course-card {
+            position: absolute;
+            width: 340px;
+            height: 580px;
+            background: rgba(20, 20, 25, 0.9); /* Dark Glass */
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+            backface-visibility: hidden;
+            transform-origin: center center;
+        }
+
+        /* 3D Positions */
+        .course-card[data-pos="0"] {
+            z-index: 10;
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+            box-shadow: 0 0 40px rgba(255, 107, 53, 0.3);
+            border-color: var(--neon-orange);
+        }
+
+        .course-card[data-pos="1"] {
+            z-index: 8;
+            transform: translate3d(350px, 0, -250px) rotateY(-35deg) scale(0.9);
+            opacity: 0.8;
+            filter: brightness(0.6);
+        }
+
+        .course-card[data-pos="-1"] {
+            z-index: 8;
+            transform: translate3d(-350px, 0, -250px) rotateY(35deg) scale(0.9);
+            opacity: 0.8;
+            filter: brightness(0.6);
+        }
+
+        .course-card[data-pos="2"] {
+            z-index: 5;
+            transform: translate3d(550px, 0, -500px) rotateY(-60deg) scale(0.75);
+            opacity: 0.4;
+            filter: blur(2px) brightness(0.4);
+        }
+
+        .course-card[data-pos="-2"] {
+            z-index: 5;
+            transform: translate3d(-550px, 0, -500px) rotateY(60deg) scale(0.75);
+            opacity: 0.4;
+            filter: blur(2px) brightness(0.4);
+        }
+
+        .course-card[data-pos="hidden"] {
+            transform: translate3d(0, 0, -1000px) scale(0.5);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .courses-carousel-wrapper { height: 600px; }
+            .course-card { width: 280px; height: 500px; padding: 1.5rem; }
+            .course-card[data-pos="1"], .course-card[data-pos="-1"] { transform: translate3d(0, 0, -300px) scale(0.8); opacity: 0; }
+            .course-nav-btn { width: 40px; height: 40px; }
+        }
+
+        /* Inner Card Elements */
+        .course-top { flex: 1; display: flex; flex-direction: column; }
+        
+        .course-icon {
+            width: 60px; height: 60px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Gradients per type */
+        .course-icon-orange { background: linear-gradient(135deg, #ff7b1a, #fcd34d); }
+        .course-icon-blue { background: linear-gradient(135deg, #2563eb, #38bdf8); }
+        .course-icon-green { background: linear-gradient(135deg, #059669, #34d399); }
+        .course-icon-pink { background: linear-gradient(135deg, #db2777, #f472b6); }
+        .course-icon-purple { background: linear-gradient(135deg, #9333ea, #c084fc); }
+
+        .course-top h3 {
+            font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;
+        }
+        .course-desc {
+            font-size: 0.9rem; color: #aaa; line-height: 1.6;
+        }
+
+        .course-meta {
+            margin-top: auto; padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            list-style: none;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+        }
+        .course-meta li { display: flex; flex-direction: column; gap: 0.2rem; }
+        .course-meta span { font-size: 0.7rem; color: #777; text-transform: uppercase; }
+        .course-meta strong { font-size: 0.9rem; color: #ddd; }
+
+        .btn-enroll {
+            margin-top: 1.5rem;
+            width: 100%; padding: 1rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff7b1a, #ffb347);
+            color: #000; font-weight: bold;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            transition: all 0.3s;
+        }
+        .btn-enroll:hover { transform: translateY(-3px); box-shadow: 0 0 20px var(--neon-orange); }
+
+        .btn-view-course {
+            margin-top: 0.75rem;
+            margin-bottom: 0.75rem;
+            width: 100%; padding: 0.75rem;
+            border-radius: 999px;
+            background: rgba(255, 123, 26, 0.1);
+            border: 1px solid rgba(255, 123, 26, 0.3);
+            color: #ff7b1a; font-weight: bold;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            transition: all 0.3s;
+        }
+        .btn-view-course:hover {
+            background: rgba(255, 123, 26, 0.2);
+            border-color: rgba(255, 123, 26, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(255, 123, 26, 0.4);
+        }
+
+        /* General UI */
+        .tilt-card-wrapper { perspective: 1000px; height: 100%; }
+        .bento-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 1.5rem; }
+        @media (min-width: 768px) {
+            .bento-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 250px); }
+            .bento-large { grid-column: span 2; grid-row: span 2; }
+            .bento-tall { grid-row: span 2; }
+        }
+        .magnetic-wrap { display: inline-block; }
+
+        /* Flip Cards Styles */
+        .flip-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: cardEntrance 0.8s ease-out forwards, float 6s ease-in-out infinite;
+        }
+
+        .flip-card:nth-child(1) { animation-delay: 0.1s, 0s; }
+        .flip-card:nth-child(2) { animation-delay: 0.2s, 1s; }
+        .flip-card:nth-child(3) { animation-delay: 0.3s, 2s; }
+        .flip-card:nth-child(4) { animation-delay: 0.4s, 3s; }
+        .flip-card:nth-child(5) { animation-delay: 0.5s, 4s; }
+        .flip-card:nth-child(6) { animation-delay: 0.6s, 5s; }
+
+        @keyframes cardEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            transform-origin: 50% 50%;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform-origin: 50% 50%;
+            top: 0;
+            left: 0;
+        }
+
+        .flip-card-front {
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .flip-card-front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .front-overlay {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .flip-card-back {
+            background: rgba(20, 20, 25, 0.9);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .flip-card:hover {
+            animation-play-state: paused;
+            transform: translateY(-15px);
+            transition: transform 0.3s ease;
+        }
+
+        .flip-card:hover .flip-card-front {
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+            border-color: rgba(255, 107, 53, 0.6);
+        }
+
+        .flip-card:hover .flip-card-back {
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+            border-color: rgba(255, 107, 53, 0.7);
+        }
+    </style>
+    </style>
+</head>
+<body class="selection:bg-orange-500 selection:text-white">
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="bg-container"></div>
+    <div class="grid-overlay"></div>
+
+    <nav class="fixed w-full z-50 nav-glass">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 magnetic-wrap js-magnetic">
+                <div class="bg-white/90 p-2 rounded-lg h-10 w-auto flex items-center justify-center font-bold text-black px-4">
+                    SAMBHAV
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-sm font-medium hover:text-orange-500 transition-colors uppercase tracking-wider relative group">Home<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
+                <a href="#courses" class="text-sm font-medium hover:text-orange-500 transition-colors uppercase tracking-wider relative group">Courses<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
+                <a href="#about" class="text-sm font-medium hover:text-orange-500 transition-colors uppercase tracking-wider relative group">About<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
+                <a href="#facilities" class="text-sm font-medium hover:text-orange-500 transition-colors uppercase tracking-wider relative group">Facilities<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
+                <a href="#contact" class="text-sm font-medium hover:text-orange-500 transition-colors uppercase tracking-wider relative group">Contact<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
+            </div>
+
+            <div class="magnetic-wrap hidden md:block">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf3TifgrN-xKDXHvjTF2yB8ps6-02lbZhcPyoq34xTgILMQPg/viewform?usp=header" target="_blank" class="js-magnetic px-8 py-3 bg-orange-500 text-black font-bold text-sm uppercase tracking-widest hover:bg-white transition-colors duration-300">
+                    Enroll Now
+                </a>
+            </div>
+            
+            <button class="md:hidden text-2xl text-orange-500"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden">
+        <div class="carousel-spotlight hidden lg:block"></div>
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center relative z-10">
+            <div class="hero-left-col z-20 text-center lg:text-left">
+                <div class="mb-4">
+                    <span class="tech-tag">
+                        <i class="fas fa-circle text-[8px] animate-pulse mr-2 text-green-400"></i> SYSTEM ONLINE
+                    </span>
+                    <span class="text-xs text-gray-500 tracking-widest uppercase ml-2">ADMISSIONS OPEN 2025</span>
+                </div>
+                <h1 class="font-bold leading-none mb-6">
+                    <span class="block text-2xl md:text-3xl text-white tracking-[0.2em] mb-2 font-medium">EMPOWERING FUTURES WITH</span>
+                    <span class="block text-5xl md:text-7xl brand-font text-liquid-neon mb-2">AI/ML & <br>CYBERSECURITY</span>
+                    <span class="block text-4xl md:text-6xl text-hollow brand-font opacity-80">TRAINING</span>
+                </h1>
+                <p class="text-lg text-gray-400 font-light leading-relaxed mb-10 max-w-xl">
+                    <span class="text-orange-500 font-bold">>_</span> Transforming lives through cutting-edge technology education in Banashankari, Bangalore. Join us in building a future-ready workforce.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
+                    <div class="magnetic-wrap">
+                        <a href="#courses" class="js-magnetic inline-block px-10 py-4 bg-orange-500 text-black font-bold tracking-widest hover:bg-white hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] transition-all duration-300 clip-path-button">
+                            EXPLORE COURSES
+                        </a>
+                    </div>
+                    <div class="magnetic-wrap">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSf3TifgrN-xKDXHvjTF2yB8ps6-02lbZhcPyoq34xTgILMQPg/viewform?usp=header" target="_blank" class="js-magnetic inline-block px-10 py-4 border-2 border-white/20 text-white font-bold tracking-widest hover:border-orange-500 hover:text-orange-500 transition-all duration-300">
+                            ENROLL NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-scene z-10">
+                <div class="carousel-stage" id="carousel"></div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <span class="text-[10px] tracking-widest uppercase">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-orange-500 to-transparent"></div>
+        </div>
+    </section>
+
+    <section class="py-10 border-y border-white/5 bg-black/50">
+        <div class="container mx-auto px-6 mb-8">
+            <h4 class="text-center text-sm font-bold text-gray-500 tracking-widest uppercase">Placement Partners</h4>
+        </div>
+        <div class="infinite-scroll-container">
+            <div class="infinite-scroll-track">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg" alt="TCS" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" alt="Meta" class="partner-icon">
+                
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg" alt="TCS" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" class="partner-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" alt="Meta" class="partner-icon">
+            </div>
+        </div>
+    </section>
+
+    <section class="courses-section" id="courses">
+        <div class="courses-container">
+            <div class="courses-header container mx-auto px-6 text-center">
+                <span class="text-orange-500 tracking-widest uppercase text-sm font-bold">Academic Programs</span>
+                <h2 class="text-4xl md:text-6xl font-bold mt-2 text-white">OUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-600">COURSES</span></h2>
+                <p class="max-w-2xl mx-auto text-gray-400 mt-4">Swipe through our industry-aligned curriculums designed to take you from novice to expert.</p>
+            </div>
+            
+            <div class="courses-carousel-wrapper">
+                <button class="course-nav-btn prev"><i class="fas fa-chevron-left"></i></button>
+                
+                <div class="courses-track" id="coursesTrack">
+                    </div>
+                
+                <button class="course-nav-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 relative">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
+            <div class="space-y-8 sticky top-24">
+                <h2 class="text-4xl font-bold brand-font">ABOUT <span class="text-orange-500">SAMBHAV</span></h2>
+                <p class="text-gray-400 leading-relaxed text-lg">
+                    Empowering communities through skill development, education, and livelihood programs across India. We bridge the gap between talent and opportunity.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-xl border-l-2 border-orange-500">
+                        <div class="text-3xl font-bold text-white counter" data-target="2.7">0</div>
+                        <div class="text-xs text-orange-500 uppercase tracking-widest mt-1">Million Lives</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl border-l-2 border-orange-500">
+                        <div class="text-3xl font-bold text-white counter" data-target="100">0</div>
+                        <div class="text-xs text-orange-500 uppercase tracking-widest mt-1">Placement %</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="glass-card p-8 rounded-2xl transform transition-transform hover:-translate-y-2">
+                    <i class="fas fa-bullseye text-4xl text-orange-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">OUR MISSION</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">To envision a more equitable future where everyone has a chance to prosper through sustainable livelihoods.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl transform transition-transform hover:-translate-y-2">
+                    <i class="fas fa-eye text-4xl text-orange-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">OUR VISION</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">A world where underserved populations have access to opportunities that enable them to thrive.</p>
+                </div>
+                <div class="rounded-2xl overflow-hidden h-64 relative group">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80" alt="Classroom" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-orange-500/20 mix-blend-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="facilities" class="py-24 bg-gradient-to-b from-black to-[#0a0a0a]">
+        <div class="container mx-auto px-6">
+            <h2 class="text-center text-4xl font-bold mb-16 brand-font">CAMPUS <span class="text-orange-500">FACILITIES</span></h2>
+            
+            <div class="flip-cards-grid">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <video autoplay muted loop playsinline class="card-video">
+                                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+                            </video>
+                            <div class="front-overlay">
+                                <h3 class="text-2xl font-bold text-white">Modern Computer Labs</h3>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-gray-300 text-lg">State-of-the-art workstations equipped with the latest GPU technology for AI model training.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <video autoplay muted loop playsinline class="card-video">
+                                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4" type="video/mp4">
+                            </video>
+                            <div class="front-overlay">
+                                <h3 class="text-2xl font-bold text-white">High-Speed Wi-Fi</h3>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-gray-300 text-lg">Ultra-fast internet connectivity throughout the campus for seamless learning.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <video autoplay muted loop playsinline class="card-video">
+                                <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_640x360_1mb.mp4" type="video/mp4">
+                            </video>
+                            <div class="front-overlay">
+                                <h3 class="text-2xl font-bold text-white">24/7 Power Backup</h3>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-gray-300 text-lg">Uninterrupted power supply ensuring continuous operation of all facilities.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=400&h=300'); background-size: cover; background-position: center;">
+                            <div class="front-overlay">
+                                <h3 class="text-2xl font-bold text-white">Smart Classrooms</h3>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-gray-300 text-lg">Interactive digital classrooms with advanced presentation technology.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=400&h=300'); background-size: cover; background-position: center;">
+                            <div class="front-overlay">
+                                <h3 class="text-2xl font-bold text-white">Digital Library</h3>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-gray-300 text-lg">Extensive collection of digital resources and research materials.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background-image: url('https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=400&h=300'); background-size: cover; background-position: center;">
+                            <div class="front-overlay">
+                                <h3 class="text-2xl font-bold text-white">Collaboration Spaces</h3>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-gray-300 text-lg">Modern collaborative workspaces designed for team projects and innovation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 relative overflow-hidden">
+        <div class="absolute -left-20 top-1/2 w-96 h-96 bg-orange-600/10 rounded-full blur-[100px]"></div>
+
+        <div class="container mx-auto px-6">
+            <div class="glass-card rounded-3xl overflow-hidden border-0">
+                <div class="grid lg:grid-cols-2">
+                    <div class="p-12 md:p-16 bg-black/50">
+                        <h2 class="text-4xl font-bold mb-8">SEND <br><span class="text-orange-500">MESSAGE</span></h2>
+                        
+                        <form id="contactForm" class="space-y-6">
+                            <div class="relative group">
+                                <input type="text" id="name" class="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors" placeholder="FULL NAME">
+                            </div>
+                            
+                            <div class="relative group">
+                                <input type="email" id="email" class="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors" placeholder="EMAIL ADDRESS">
+                            </div>
+
+                            <div class="relative group">
+                                <select id="interest" class="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors bg-black">
+                                    <option class="text-gray-500">Select Course</option>
+                                    <option>AI/ML</option>
+                                    <option>Cybersecurity</option>
+                                    <option>Data Analytics</option>
+                                    <option>Digital Marketing</option>
+                                </select>
+                            </div>
+
+                            <div class="relative group">
+                                <textarea id="message" rows="3" class="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors" placeholder="MESSAGE"></textarea>
+                            </div>
+
+                            <button type="button" onclick="sendToGmail()" class="mt-8 px-10 py-4 bg-orange-500 text-black font-bold uppercase tracking-widest hover:bg-white transition-colors w-full md:w-auto">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="bg-[#111] p-12 md:p-16 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute inset-0" style="background-image: radial-gradient(#333 1px, transparent 1px); background-size: 20px 20px; opacity: 0.2;"></div>
+                        
+                        <div class="z-10">
+                            <h4 class="text-orange-500 font-bold tracking-widest mb-6">HQ LOCATION</h4>
+                            <p class="text-xl font-light mb-8 text-gray-300">
+                                Thibhadevi Complex, 1st floor,<br>
+                                14-46, 3rd Main Rd, Srinivasnagar,<br>
+                                Banashankari, Bengaluru 560085
+                            </p>
+                            <div class="space-y-4 text-gray-400">
+                                <p><i class="fas fa-envelope mr-3 text-orange-500"></i> jayanth.j@thesambhav.org</p>
+                                <p><i class="fas fa-phone mr-3 text-orange-500"></i> +91 6361702720</p>
+                            </div>
+                        </div>
+
+                        <div class="z-10 mt-12 flex gap-4">
+                            <a href="#" class="w-12 h-12 border border-gray-700 rounded-full flex items-center justify-center hover:border-orange-500 hover:text-orange-500 transition-all"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="w-12 h-12 border border-gray-700 rounded-full flex items-center justify-center hover:border-orange-500 hover:text-orange-500 transition-all"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 border-t border-white/5 text-center text-gray-600 text-xs tracking-widest uppercase">
+        <p>&copy; 2026 Sambhav Foundation. Architecting the Future.</p>
+    </footer>
+
+    <script>
+        // --- 1. Custom Cursor ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        window.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+            cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+        });
+
+        // --- 2. Courses Data ---
+        const courses = [
+            { 
+                title: "DATA ANALYTICS", 
+                desc: "Master data visualization, SQL, and statistical analysis.", 
+                duration: "3 Months", 
+                icon: "fa-chart-line", 
+                colorClass: "course-icon-green",
+                tags: ["Analyst", "SQL"] 
+            },
+            { 
+                title: "DIGITAL MARKETING", 
+                desc: "Comprehensive training in SEO, SEM, and Social Media.", 
+                duration: "3 Months", 
+                icon: "fa-bullhorn", 
+                colorClass: "course-icon-pink",
+                tags: ["SEO", "Ads"] 
+            },
+            { 
+                title: "RETAIL SALES", 
+                desc: "Develop expert communication skills and sales techniques.", 
+                duration: "2 Months", 
+                icon: "fa-store", 
+                colorClass: "course-icon-orange",
+                tags: ["Sales", "CRM"] 
+            },
+            { 
+                title: "DATA ENTRY", 
+                desc: "Enhance typing speed and software proficiency.", 
+                duration: "1 Month", 
+                icon: "fa-keyboard", 
+                colorClass: "course-icon-blue",
+                tags: ["Speed", "Excel"] 
+            },
+            { 
+                title: "AI PRODUCTIVITY", 
+                desc: "Leverage AI tools to automate tasks and boost efficiency.", 
+                duration: "2 Months", 
+                icon: "fa-robot", 
+                colorClass: "course-icon-purple",
+                tags: ["GenAI", "Auto"] 
+            },
+            { 
+                title: "CRM WITH AI", 
+                desc: "Next-gen support training with AI assistants.", 
+                duration: "3 Months", 
+                icon: "fa-headset", 
+                colorClass: "course-icon-blue",
+                tags: ["Support", "AI"] 
+            },
+            { 
+                title: "CYBER SECURITY", 
+                desc: "Learn ethical hacking and network defense.", 
+                duration: "4 Months", 
+                icon: "fa-shield-halved", 
+                colorClass: "course-icon-green",
+                tags: ["Security", "Defense"] 
+            },
+            { 
+                title: "CHAT EXECUTIVE", 
+                desc: "Master AI-assisted customer interaction.", 
+                duration: "2 Months", 
+                icon: "fa-comments", 
+                colorClass: "course-icon-orange",
+                tags: ["Chat", "Live"] 
+            }
+        ];
+
+        // --- 3. Hero Carousel Logic (Simple Rotation) ---
+        const carouselStage = document.getElementById('carousel');
+        const heroRadius = 320; 
+        let heroAngle = 0;
+        let isHeroHovered = false;
+        
+        if (carouselStage) {
+            courses.forEach((course, i) => {
+                const el = document.createElement('div');
+                el.className = 'carousel-panel';
+                const theta = (360 / courses.length) * i;
+                el.style.transform = `rotateY(${theta}deg) translateZ(${heroRadius}px)`;
+                el.onclick = () => window.location.href = '#courses';
+                
+                // Using standard hero image placeholders or reuse course logic? 
+                // For Hero, we keep simple images
+                el.innerHTML = `
+                    <div style="width:100%; height:100%; background: linear-gradient(135deg, #111, #222); display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                        <i class="fas ${course.icon} text-4xl mb-4 text-orange-500"></i>
+                        <div class="carousel-content">
+                            <h3 class="text-xl font-bold text-white mb-2">${course.title}</h3>
+                            <p class="text-[10px] text-gray-300 mb-2">${course.duration}</p>
+                        </div>
+                    </div>
+                `;
+                carouselStage.appendChild(el);
+            });
+            carouselStage.addEventListener('mouseenter', () => { isHeroHovered = true; });
+            carouselStage.addEventListener('mouseleave', () => { isHeroHovered = false; });
+            function rotateHeroCarousel() {
+                if (!isHeroHovered) { heroAngle -= 0.2; carouselStage.style.transform = `rotateY(${heroAngle}deg)`; }
+                requestAnimationFrame(rotateHeroCarousel);
+            }
+            rotateHeroCarousel();
+        }
+
+        // --- 4. NEW COURSES 3D CAROUSEL LOGIC ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const coursesTrack = document.getElementById("coursesTrack");
+            const coursePrevBtn = document.querySelector(".courses-carousel-wrapper .prev");
+            const courseNextBtn = document.querySelector(".courses-carousel-wrapper .next");
+
+            // 1. Inject Cards Dynamically
+            if (coursesTrack) {
+                courses.forEach(course => {
+                    const card = document.createElement('div');
+                    card.className = 'course-card';
+                    card.setAttribute('onclick', "window.location.href='#contact'");
+                    
+                    card.innerHTML = `
+                        <div class="course-top">
+                            <div class="course-icon ${course.colorClass}">
+                                <i class="fa-solid ${course.icon}"></i>
+                            </div>
+                            <h3>${course.title}</h3>
+                            <p class="course-desc">${course.desc}</p>
+                        </div>
+                        <ul class="course-meta">
+                            <li><span>Duration</span> <strong>${course.duration}</strong></li>
+                            <li><span>Level</span> <strong>Beginner</strong></li>
+                        </ul>
+                        <div class="course-actions">
+                            ${course.title === 'AI PRODUCTIVITY' ? 
+                                `<a href="ai_productivity_course.html" class="btn-view-course">View Course <i class="fa-solid fa-eye"></i></a>` : 
+                                ''}
+                            <a href="#contact" class="btn-enroll">Enroll Now <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    `;
+                    coursesTrack.appendChild(card);
+                });
+            }
+
+            // 2. Initialize Logic
+            if (coursesTrack && coursePrevBtn && courseNextBtn) {
+                const cards = Array.from(coursesTrack.querySelectorAll(".course-card"));
+                let centerIndex = 0;
+
+                const updateCoursesCarousel = () => {
+                    cards.forEach((card, index) => {
+                        let relativePos = index - centerIndex;
+
+                        // Handle circular wrapping
+                        if (relativePos > cards.length / 2) relativePos -= cards.length;
+                        if (relativePos <= -cards.length / 2) relativePos += cards.length;
+
+                        // Assign positions
+                        if (relativePos === 0) card.setAttribute("data-pos", "0");
+                        else if (relativePos === 1) card.setAttribute("data-pos", "1");
+                        else if (relativePos === 2) card.setAttribute("data-pos", "2");
+                        else if (relativePos === -1) card.setAttribute("data-pos", "-1");
+                        else if (relativePos === -2) card.setAttribute("data-pos", "-2");
+                        else card.setAttribute("data-pos", "hidden");
+                    });
+                };
+
+                const rotateNext = () => {
+                    centerIndex = (centerIndex + 1) % cards.length;
+                    updateCoursesCarousel();
+                };
+
+                const rotatePrev = () => {
+                    centerIndex = (centerIndex - 1 + cards.length) % cards.length;
+                    updateCoursesCarousel();
+                };
+
+                courseNextBtn.addEventListener("click", rotateNext);
+                coursePrevBtn.addEventListener("click", rotatePrev);
+
+                // Initial call
+                updateCoursesCarousel();
+
+                // Auto rotate
+                let rotateInterval = setInterval(rotateNext, 4000);
+
+                // Pause on hover
+                coursesTrack.parentElement.addEventListener("mouseenter", () => clearInterval(rotateInterval));
+                coursesTrack.parentElement.addEventListener("mouseleave", () => {
+                    rotateInterval = setInterval(rotateNext, 4000);
+                });
+            }
+        });
+
+        // --- 5. Magnetic Buttons ---
+        document.querySelectorAll('.js-magnetic').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                gsap.to(btn, {x: (e.clientX - rect.left - rect.width/2)*0.3, y: (e.clientY - rect.top - rect.height/2)*0.3, duration: 0.3});
+            });
+            btn.addEventListener('mouseleave', () => { gsap.to(btn, {x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1,0.3)'}); });
+        });
+
+        // --- 6. Send Email & Stats ---
+        function sendToGmail() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const interest = document.getElementById('interest').value;
+            const msg = document.getElementById('message').value;
+            window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=jayanth.j@thesambhav.org&su=Inquiry:${interest}&body=Name:${name}%0AEmail:${email}%0AMessage:${msg}`);
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.counter').forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            ScrollTrigger.create({
+                trigger: counter, start: "top 85%",
+                onEnter: () => {
+                    let obj = { val: 0 };
+                    gsap.to(obj, { val: target, duration: 2, ease: "power2.out", onUpdate: () => { counter.innerText = target % 1 === 0 ? Math.ceil(obj.val) : obj.val.toFixed(1); } });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

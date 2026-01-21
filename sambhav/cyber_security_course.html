@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Course - Sambhav Foundation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .course-modules {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .module-card {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 0;
+        }
+
+        .module-card:last-child {
+            border-bottom: none;
+        }
+
+        .module-title {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-content ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .module-content li {
+            position: relative;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .module-content li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .activity-box {
+            background: rgba(249, 115, 22, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary-color);
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .curriculum-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .curriculum-table th,
+        .curriculum-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+        }
+
+        .curriculum-table th {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .learning-outcome-box {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--text-color);
+        }
+
+        .learning-outcome-box h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .program-objective {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Sambhav</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="sam.html">Home</a></li>
+                <li><a href="sam.html#about">About Us</a></li>
+                <li><a href="sam.html#courses">Courses</a></li>
+                <li><a href="sam.html#facilities">Facilities</a></li>
+                <li><a href="sam.html#contact" class="btn-nav">Contact Us</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 400px; padding-bottom: 120px;">
+        <div class="container hero-content">
+            <p class="hero-subtitle">Beginner Level Curriculum</p>
+            <h1 class="hero-title" style="font-size: 48px;">Basic Cyber Security</h1>
+            <p class="hero-desc">
+                Foundational knowledge of cybersecurity, basic networking, Linux essentials, and safe digital practices.
+            </p>
+            <div
+                style="margin-top: 20px; font-weight: 600; color: var(--secondary-color); background: rgba(255,255,255,0.6); display: inline-block; padding: 10px 20px; border-radius: 50px;">
+                Total Duration: 150 Hours (Approx. 2–3 Months)
+            </div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="course-modules">
+
+                <!-- Program Objective -->
+                <div class="program-objective">
+                    <h3 style="margin-bottom: 10px;">Program Objective</h3>
+                    <p>To provide foundational knowledge of cybersecurity, basic networking, Linux essentials, and safe
+                        digital practices. This program is designed for beginners with no prior technical background and
+                        focuses on awareness, prevention, and essential skills rather than advanced tools or complex
+                        labs.</p>
+                </div>
+
+                <!-- Course Overview Table -->
+                <h3 style="margin-bottom: 20px; font-size: 22px;">Curriculum Overview</h3>
+                <table class="curriculum-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%;">#</th>
+                            <th>Topic</th>
+                            <th style="width: 25%;">Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Computer & Internet Basics</td>
+                            <td>10 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Introduction to Cybersecurity</td>
+                            <td>15 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Networking Fundamentals</td>
+                            <td>25 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Linux Essentials for Security</td>
+                            <td>20 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Cyber Threats & Protection</td>
+                            <td>20 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Security Tools for Beginners</td>
+                            <td>20 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Web & Mobile Safety</td>
+                            <td>15 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>Cyber Hygiene & Digital Citizenship</td>
+                            <td>10 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>Indian Cyber Laws & Ethics</td>
+                            <td>10 Hours</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>Mini Projects & Assessment</td>
+                            <td>5 Hours</td>
+                        </tr>
+                        <tr style="font-weight: bold; background: #fff7ed;">
+                            <td></td>
+                            <td>Total</td>
+                            <td>150 Hours</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 style="text-align: center; margin: 40px 0 20px;">Detailed Syllabus</h2>
+
+                <!-- Module 1 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="desktop-outline"></ion-icon> Module 1: Computer and
+                        Internet Basics (10 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Computer hardware and software fundamentals</li>
+                            <li>Operating systems: Windows, Linux, macOS</li>
+                            <li>Internet fundamentals and how it works</li>
+                            <li>IP address, router, and browser concepts</li>
+                            <li>Safe internet usage practices</li>
+                        </ul>
+                        <div class="activity-box">
+                            Practical Activity: Exploring system settings, Creating strong passwords, Reviewing basic
+                            device security settings.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="shield-outline"></ion-icon> Module 2: Introduction to
+                        Cybersecurity (15 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Introduction to cybersecurity and its importance</li>
+                            <li>Common cyber attacks: malware, phishing, ransomware</li>
+                            <li>CIA triad: confidentiality, integrity, availability</li>
+                            <li>Overview of real-world cybercrime incidents</li>
+                            <li>Types of hackers: white hat, black hat, grey hat</li>
+                        </ul>
+                        <div class="activity-box">
+                            Practical Activity: Identifying phishing emails and messages, Reviewing cybersecurity case
+                            studies, Creating basic cybersecurity awareness material.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="globe-outline"></ion-icon> Module 3: Networking
+                        Fundamentals (25 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Networking basics: LAN, WAN, and Internet</li>
+                            <li>OSI and TCP/IP models</li>
+                            <li>Network devices: router, switch, hub</li>
+                            <li>IP addressing, DNS, DHCP, and ports</li>
+                            <li>Website working principles: domain, hosting, HTTP and HTTPS</li>
+                        </ul>
+                        <div class="activity-box">
+                            Practical Activity: Basic network simulations using Packet Tracer, Using ping, tracert, and
+                            netstat commands, Observing network packets using Wireshark.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="logo-tux"></ion-icon> Module 4: Linux Essentials for
+                        Security (20 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Introduction to Linux and its role in cybersecurity</li>
+                            <li>Linux directory structure</li>
+                            <li>File permissions and ownership</li>
+                            <li>Basic Linux commands</li>
+                            <li>User management basics</li>
+                            <li>Introduction to shell scripting</li>
+                        </ul>
+                        <div class="activity-box">
+                            Practical Activity: Performing daily Linux operations on Ubuntu or Kali Linux.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="warning-outline"></ion-icon> Module 5: Cyber Threats and
+                        Protection (20 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Types of malware and infection methods</li>
+                            <li>Phishing and social engineering attacks</li>
+                            <li>Password attacks and credential theft</li>
+                            <li>Safe browsing and email practices</li>
+                            <li>Data backup importance and methods</li>
+                        </ul>
+                        <div class="activity-box">
+                            Practical Activity: Checking suspicious files using VirusTotal, Identifying fake websites
+                            and URLs, Testing password strength.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="construct-outline"></ion-icon> Module 6: Security Tools for
+                        Beginners (20 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Browser security features and extensions</li>
+                            <li>Basic use of Wireshark for network monitoring</li>
+                            <li>Introduction to Nmap for network scanning</li>
+                            <li>File integrity and hash verification</li>
+                            <li>Firewalls and antivirus fundamentals</li>
+                        </ul>
+                        <div class="activity-box">
+                            Practical Activity: Scanning networks for open ports using Nmap, Capturing basic network
+                            traffic using Wireshark.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="phone-portrait-outline"></ion-icon> Module 7: Web and
+                        Mobile Safety (15 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Difference between HTTP and HTTPS</li>
+                            <li>Overview of common web attacks (SQL injection and XSS)</li>
+                            <li>Secure web browsing practices</li>
+                            <li>Mobile security and application permissions</li>
+                        </ul>
+                        <div class="activity-box">
+                            Practical Activity: Verifying website SSL certificates, Reviewing mobile application
+                            permissions.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="finger-print-outline"></ion-icon> Module 8: Cyber Hygiene
+                        and Digital Citizenship (10 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Online privacy and digital footprint</li>
+                            <li>Safe social media usage</li>
+                            <li>Online scams and cyberbullying awareness</li>
+                            <li>Importance of system and software updates</li>
+                        </ul>
+                        <div class="activity-box">
+                            Practical Activity: Preparing a personal cyber hygiene checklist.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 9 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="book-outline"></ion-icon> Module 9: Indian Cyber Laws and
+                        Ethics (10 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Overview of the Information Technology Act, 2000</li>
+                            <li>Digital Personal Data Protection Act, 2023</li>
+                            <li>Cybercrime reporting procedures in India</li>
+                            <li>Ethical responsibilities in cyberspace</li>
+                        </ul>
+                        <div class="activity-box">
+                            Practical Activity: Exploring the cybercrime reporting portal, Understanding legal reporting
+                            steps.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 10 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="school-outline"></ion-icon> Module 10: Mini Projects and
+                        Assessment (5 Hours)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Cybersecurity awareness poster or short video</li>
+                            <li>Report on a notable cyber attack</li>
+                            <li>Analysis of a sample phishing email</li>
+                            <li>Demonstration of basic network scanning using Nmap</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Learning Outcome -->
+                <div class="learning-outcome-box">
+                    <h3><ion-icon name="medal-outline"></ion-icon> Learning Outcome</h3>
+                    <p>After completing this program, learners will have a clear understanding of cybersecurity
+                        fundamentals, basic networking concepts, Linux operating system usage, and safe digital
+                        practices. The course prepares learners for entry-level cybersecurity awareness roles and
+                        beginner certifications such as CompTIA ITF+, GoCyber CPH, or similar foundational programs.</p>
+                </div>
+
+                <div style="margin-top: 40px; text-align: center;">
+                    <a href="sam.html#contact" class="btn btn-primary"
+                        style="padding: 15px 40px; font-size: 18px;">Enroll Now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Sambhav</h3>
+                    <p>Empowering the next generation of tech leaders.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="sam.html">Home</a></li>
+                        <li><a href="sam.html#about">About</a></li>
+                        <li><a href="sam.html#courses">Courses</a></li>
+                    </ul>
+                </div>
+                <!-- ... existing footer content ... -->
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sambhav Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

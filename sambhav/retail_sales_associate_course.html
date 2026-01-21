@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Sales Associate Course - Sambhav Foundation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .course-modules {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .module-card {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 0;
+        }
+
+        .module-card:last-child {
+            border-bottom: none;
+        }
+
+        .module-title {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-content ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .module-content li {
+            position: relative;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .module-content li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .activity-box {
+            background: rgba(249, 115, 22, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary-color);
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .learning-outcome-box {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--text-color);
+        }
+
+        .learning-outcome-box h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .program-objective {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Sambhav</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="sam.html">Home</a></li>
+                <li><a href="sam.html#about">About Us</a></li>
+                <li><a href="sam.html#courses">Courses</a></li>
+                <li><a href="sam.html#facilities">Facilities</a></li>
+                <li><a href="sam.html#enrollment">Enrollment</a></li>
+                <li><a href="sam.html#contact" class="btn-nav">Contact Us</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 400px; padding-bottom: 120px;">
+        <div class="container hero-content">
+            <p class="hero-subtitle">Beginner Level Curriculum</p>
+            <h1 class="hero-title" style="font-size: 48px;">Retail Sales Associate</h1>
+            <p class="hero-desc">
+                Learn customer service excellence, sales techniques, and comprehensive retail management skills.
+            </p>
+            <div
+                style="margin-top: 20px; font-weight: 600; color: var(--secondary-color); background: rgba(255,255,255,0.6); display: inline-block; padding: 10px 20px; border-radius: 50px;">
+                Total Duration: 2 Months
+            </div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="course-modules">
+
+                <!-- Program Objective -->
+                <div class="program-objective">
+                    <h3 style="margin-bottom: 10px;">Program Objective</h3>
+                    <p>To train individuals in the essential skills required for key roles in the retail sector. This
+                        includes mastering store operations, product knowledge, customer interaction, sales techniques,
+                        and billing processes to ensure a superior customer experience.</p>
+                </div>
+
+                <h2 style="text-align: center; margin: 40px 0 20px;">Detailed Syllabus</h2>
+
+                <!-- Module 1 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="storefront-outline"></ion-icon> Module 1: Introduction to
+                        Retail Industry & RSA Role</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Overview of Retail Industry (Organised & Unorganised)</li>
+                            <li>Role and Responsibilities of a Retail Sales Associate</li>
+                            <li>Types of Retail Formats (Store, Mall, Online, Omni-channel)</li>
+                            <li>Customer Expectations in Retail</li>
+                            <li>Career Opportunities in Retail</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="cart-outline"></ion-icon> Module 2: Store Operations &
+                        Retail Environment</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Store Layout, Visual Merchandising Basics</li>
+                            <li>Product Placement & Display Standards</li>
+                            <li>Stock Handling & Inventory Basics</li>
+                            <li>Store Opening & Closing Procedures</li>
+                            <li>Workplace Safety & Hygiene</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="pricetags-outline"></ion-icon> Module 3: Product Knowledge
+                        & Merchandising</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Importance of Product Knowledge</li>
+                            <li>Understanding Product Features & Benefits</li>
+                            <li>Categories, Brands & Pricing</li>
+                            <li>Promotions, Offers & Schemes</li>
+                            <li>Cross-Selling & Up-Selling Techniques</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="chatbubbles-outline"></ion-icon> Module 4: Customer
+                        Interaction & Sales Process</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Greeting & Engaging Customers</li>
+                            <li>Understanding Customer Needs</li>
+                            <li>Sales Cycle & Sales Techniques</li>
+                            <li>Handling Customer Queries</li>
+                            <li>Closing Sales Effectively</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="heart-outline"></ion-icon> Module 5: Customer Service &
+                        Experience Management</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Principles of Good Customer Service</li>
+                            <li>Building Customer Relationships</li>
+                            <li>Handling Complaints & Returns</li>
+                            <li>Managing Difficult Customers</li>
+                            <li>Customer Retention Techniques</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="receipt-outline"></ion-icon> Module 6: Billing, Payments &
+                        Documentation</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Billing Process & POS Systems</li>
+                            <li>Cash, Card, UPI & Digital Payments</li>
+                            <li>Invoice, Receipts & Documentation</li>
+                            <li>Exchange, Refund & Return Policies</li>
+                            <li>Fraud Prevention & Accuracy in Billing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="people-circle-outline"></ion-icon> Module 7: Communication
+                        & Workplace Skills</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Verbal & Non-Verbal Communication</li>
+                            <li>Professional Grooming & Etiquette</li>
+                            <li>Teamwork & Coordination</li>
+                            <li>Time Management & Discipline</li>
+                            <li>Ethics & Workplace Behaviour</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="trending-up-outline"></ion-icon> Module 8: Employability &
+                        Career Readiness</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Resume Preparation for Retail Roles</li>
+                            <li>Interview Skills & Mock Interviews</li>
+                            <li>Workplace Expectations & KPIs</li>
+                            <li>Health, Safety & Security Awareness</li>
+                            <li>Career Growth & Skill Development</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Learning Outcome -->
+                <div class="learning-outcome-box">
+                    <h3><ion-icon name="medal-outline"></ion-icon> Learning Outcome</h3>
+                    <p>Upon completion, trainees will be job-ready for various retail positions, capable of handling
+                        store operations, delivering exceptional customer service, managing billing, and contributing to
+                        sales growth.</p>
+                </div>
+
+                <div style="margin-top: 40px; text-align: center;">
+                    <a href="sam.html#enrollment" class="btn btn-primary"
+                        style="padding: 15px 40px; font-size: 18px;">Enroll Now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Sambhav</h3>
+                    <p>Empowering the next generation of tech leaders.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="sam.html">Home</a></li>
+                        <li><a href="sam.html#about">About</a></li>
+                        <li><a href="sam.html#courses">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="sam.html#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sambhav Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

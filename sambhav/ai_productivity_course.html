@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Productivity Course | Sambhav Foundation</title>
+
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;700&family=Syncopate:wght@400;700&display=swap');
+
+        :root {
+            --neon-orange: #ff6b35;
+            --neon-blue: #00f3ff;
+            --bg-dark: #050505;
+            --glass: rgba(20, 20, 25, 0.6);
+            --glass-border: rgba(255, 107, 53, 0.3);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Syncopate', sans-serif;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: var(--neon-orange); }
+        .cursor-outline {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(255, 107, 53, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Background Effects */
+        .bg-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a0b00 0%, #000000 100%);
+        }
+
+        .grid-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background-image: linear-gradient(rgba(255, 107, 53, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 107, 53, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle, black 40%, transparent 100%);
+        }
+
+        .nav-glass {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .module-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .module-card:hover::before {
+            left: 100%;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255, 107, 53, 0.8);
+            box-shadow: 0 20px 60px rgba(255, 107, 53, 0.4);
+        }
+
+        .module-number {
+            background: linear-gradient(135deg, var(--neon-orange), #ff8c42);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 53, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 107, 53, 0.8); }
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.2) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: -1;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-elements::before,
+        .floating-elements::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-elements::before {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-elements::after {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .progress-line {
+            position: relative;
+            height: 4px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--neon-orange), transparent);
+            animation: progress 2s infinite;
+        }
+
+        @keyframes progress {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body class="selection:bg-orange-500 selection:text-white">
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="bg-container"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-glass">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html.html" class="text-2xl font-bold text-orange-500 hover:text-orange-400 transition-colors">SAMBHAV</a>
+                <div class="space-x-6">
+                    <a href="index.html.html" class="text-white hover:text-orange-500 transition-colors duration-300">Home</a>
+                    <a href="index.html.html#courses" class="text-white hover:text-orange-500 transition-colors duration-300">Courses</a>
+                    <a href="index.html.html#contact" class="text-white hover:text-orange-500 transition-colors duration-300">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-b from-black to-gray-900 relative overflow-hidden">
+        <div class="hero-glow"></div>
+        <div class="floating-elements"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-6">
+                    <span class="inline-block px-4 py-2 bg-orange-500/20 text-orange-400 rounded-full text-sm font-medium mb-4">
+                        <i class="fas fa-robot mr-2"></i>AI POWERED LEARNING
+                    </span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 brand-font bg-gradient-to-r from-white via-orange-200 to-orange-400 bg-clip-text text-transparent">
+                    AI PRODUCTIVITY COURSE
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Master Artificial Intelligence tools and techniques to revolutionize your productivity and career prospects.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 text-sm mb-8">
+                    <span class="glass-card px-6 py-3 rounded-full hover:bg-orange-500/10 transition-colors">
+                        <i class="fas fa-clock mr-2 text-orange-500"></i>Duration: 12 Weeks
+                    </span>
+                    <span class="glass-card px-6 py-3 rounded-full hover:bg-orange-500/10 transition-colors">
+                        <i class="fas fa-chart-line mr-2 text-orange-500"></i>Level: Beginner to Advanced
+                    </span>
+                    <span class="glass-card px-6 py-3 rounded-full hover:bg-orange-500/10 transition-colors">
+                        <i class="fas fa-globe mr-2 text-orange-500"></i>Mode: Online/Offline
+                    </span>
+                </div>
+                <div class="progress-line w-64 mx-auto"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Modules -->
+    <section class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 brand-font">
+                    COURSE <span class="text-orange-500">MODULES</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    A comprehensive 12-week journey through the fundamentals and advanced concepts of Artificial Intelligence
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Module 1 -->
+                <div class="module-card glass-card p-6 rounded-2xl group">
+                    <div class="flex items-center mb-6">
+                        <div class="module-number w-14 h-14 rounded-full flex items-center justify-center mr-4 text-black font-bold text-lg">
+                            1
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">Introduction to AI</h3>
+                            <span class="text-sm text-gray-400">Week 1</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-brain text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">What is Artificial Intelligence?</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-history text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">History & evolution of AI</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-cogs text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">AI vs Machine Learning vs Deep Learning</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-layer-group text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Types of AI – Narrow, General, Super AI</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-globe text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Real-world AI applications</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-users text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Activity: Class discussion on AI in everyday life</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card glass-card p-6 rounded-2xl group">
+                    <div class="flex items-center mb-6">
+                        <div class="module-number w-14 h-14 rounded-full flex items-center justify-center mr-4 text-black font-bold text-lg">
+                            2
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">Python Fundamentals</h3>
+                            <span class="text-sm text-gray-400">Week 2</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fab fa-python text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Introduction to Python programming</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-code text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Variables, data types, and operators</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-stream text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Control structures (if-else, loops)</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-list text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Lists, tuples, and dictionaries</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-file-code text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Functions and modules</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-tasks text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Activity: Build a simple calculator</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card glass-card p-6 rounded-2xl group">
+                    <div class="flex items-center mb-6">
+                        <div class="module-number w-14 h-14 rounded-full flex items-center justify-center mr-4 text-black font-bold text-lg">
+                            3
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">Data Science Basics</h3>
+                            <span class="text-sm text-gray-400">Week 3</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-chart-bar text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Introduction to data science</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-table text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Working with Pandas and NumPy</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-chart-line text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Data visualization with Matplotlib</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-database text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Data cleaning and preprocessing</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-search text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Exploratory data analysis</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-project-diagram text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Activity: Analyze a dataset</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card glass-card p-6 rounded-2xl group">
+                    <div class="flex items-center mb-6">
+                        <div class="module-number w-14 h-14 rounded-full flex items-center justify-center mr-4 text-black font-bold text-lg">
+                            4
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">Machine Learning</h3>
+                            <span class="text-sm text-gray-400">Week 4</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-robot text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">What is Machine Learning?</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-tags text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Supervised vs Unsupervised learning</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-balance-scale text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Linear regression and classification</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-tree text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Decision trees and random forests</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-brain text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Neural networks basics</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-flask text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Activity: Build your first ML model</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card glass-card p-6 rounded-2xl group">
+                    <div class="flex items-center mb-6">
+                        <div class="module-number w-14 h-14 rounded-full flex items-center justify-center mr-4 text-black font-bold text-lg">
+                            5
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">Deep Learning</h3>
+                            <span class="text-sm text-gray-400">Week 5</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-network-wired text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Introduction to Deep Learning</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-layer-group text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Neural network architectures</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-image text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Convolutional Neural Networks (CNNs)</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-language text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Recurrent Neural Networks (RNNs)</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-cogs text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Training deep learning models</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-camera text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Activity: Image classification with CNN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card glass-card p-6 rounded-2xl group">
+                    <div class="flex items-center mb-6">
+                        <div class="module-number w-14 h-14 rounded-full flex items-center justify-center mr-4 text-black font-bold text-lg">
+                            6
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">Natural Language Processing</h3>
+                            <span class="text-sm text-gray-400">Week 6</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-comment-dots text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Introduction to NLP</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-font text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Text preprocessing techniques</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-tags text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Sentiment analysis</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-language text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Language models and transformers</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-microphone text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Speech recognition basics</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-keyboard text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Activity: Build a text classifier</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="module-card glass-card p-6 rounded-2xl group">
+                    <div class="flex items-center mb-6">
+                        <div class="module-number w-14 h-14 rounded-full flex items-center justify-center mr-4 text-black font-bold text-lg">
+                            7
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">Computer Vision</h3>
+                            <span class="text-sm text-gray-400">Week 7</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-eye text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Introduction to Computer Vision</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-image text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Image processing fundamentals</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-object-group text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Object detection and recognition</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-video text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Video analysis techniques</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-magic text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Generative AI for images</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-camera-retro text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Activity: Face detection project</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="module-card glass-card p-6 rounded-2xl group">
+                    <div class="flex items-center mb-6">
+                        <div class="module-number w-14 h-14 rounded-full flex items-center justify-center mr-4 text-black font-bold text-lg">
+                            8
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">AI Ethics & Deployment</h3>
+                            <span class="text-sm text-gray-400">Week 8</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-balance-scale text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">AI ethics and responsible AI</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-shield-alt text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Bias and fairness in AI</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-lock text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Privacy and data protection</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-server text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Model deployment strategies</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-cloud text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Cloud AI services (AWS, GCP, Azure)</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-users-cog text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Activity: Ethical AI case study</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 9 -->
+                <div class="module-card glass-card p-6 rounded-2xl group">
+                    <div class="flex items-center mb-6">
+                        <div class="module-number w-14 h-14 rounded-full flex items-center justify-center mr-4 text-black font-bold text-lg">
+                            9
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-orange-400">Capstone Project</h3>
+                            <span class="text-sm text-gray-400">Weeks 9-12</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-project-diagram text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Project planning and ideation</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-users text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Team formation and collaboration</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-code-branch text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Implementation and development</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-bug text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Testing and debugging</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-presentation text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Project presentation and demo</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-trophy text-orange-500 mt-1 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-300">Final project showcase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Frameworks -->
+    <section class="py-16 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 brand-font">AI TOOLS & <span class="text-orange-500">FRAMEWORKS</span></h2>
+
+            <div class="glass-card p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold mb-6">Extra: AI Tools & Frameworks (Ongoing)</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-lg font-bold mb-3 text-orange-500">Frameworks:</h4>
+                        <ul class="space-y-2">
+                            <li>• TensorFlow</li>
+                            <li>• PyTorch</li>
+                            <li>• Scikit-learn</li>
+                            <li>• OpenCV</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-3 text-orange-500">Tools:</h4>
+                        <ul class="space-y-2">
+                            <li>• Google Colab</li>
+                            <li>• Jupyter Notebook</li>
+                            <li>• Hugging Face</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6 brand-font">READY TO START YOUR <span class="text-orange-500">AI JOURNEY?</span></h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Join our comprehensive AI Productivity course and transform your career with cutting-edge skills.
+            </p>
+            <a href="index.html.html#contact" class="inline-block bg-orange-500 text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-orange-600 transition-colors">
+                Enroll Now <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/5 text-center text-gray-600 text-xs tracking-widest uppercase">
+        <p>&copy; 2026 Sambhav Foundation. Architecting the Future.</p>
+    </footer>
+
+</body>
+</html>
+            position: relative;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .module-content li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .activity-box {
+            background: rgba(249, 115, 22, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary-color);
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Sambhav</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="sam.html">Home</a></li>
+                <li><a href="sam.html#about">About Us</a></li>
+                <li><a href="sam.html#courses">Courses</a></li>
+                <li><a href="sam.html#facilities">Facilities</a></li>
+                <li><a href="sam.html#contact" class="btn-nav">Contact Us</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 400px; padding-bottom: 100px;">
+        <div class="container hero-content">
+            <p class="hero-subtitle">Comprehensive Curriculum</p>
+            <h1 class="hero-title" style="font-size: 48px;">AI Productivity & <br>Applications</h1>
+            <p class="hero-desc">
+                From basics to deployment: A complete journey into Artificial Intelligence.
+            </p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="course-modules">
+
+                <!-- Module 1 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="book-outline"></ion-icon> Module 1: Introduction to AI
+                        (Week 1)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>What is Artificial Intelligence?</li>
+                            <li>History & evolution of AI.</li>
+                            <li>AI vs Machine Learning vs Deep Learning.</li>
+                            <li>Types of AI – Narrow, General, Super AI.</li>
+                            <li>Real-world AI applications.</li>
+                        </ul>
+                        <div class="activity-box">
+                            Activity: Class discussion on AI in everyday life.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="logo-python"></ion-icon> Module 2: Python for AI (Weeks
+                        2–3)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Python basics: variables, data types, loops, functions.</li>
+                            <li>NumPy & Pandas for data handling.</li>
+                            <li>Matplotlib & Seaborn for data visualization.</li>
+                        </ul>
+                        <div class="activity-box">
+                            Activity: Mini project – Visualizing a dataset.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="analytics-outline"></ion-icon> Module 3: Data in AI (Week
+                        4)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>What is data? Types of data.</li>
+                            <li>Data collection & cleaning.</li>
+                            <li>Features, labels, and datasets.</li>
+                            <li>Training, validation, and testing sets.</li>
+                        </ul>
+                        <div class="activity-box">
+                            Activity: Clean and prepare a dataset for ML.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="cog-outline"></ion-icon> Module 4: Machine Learning Basics
+                        (Weeks 5–6)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Supervised, Unsupervised, Reinforcement Learning.</li>
+                            <li>Algorithms:
+                                <ul>
+                                    <li>Supervised: Linear Regression, Decision Trees.</li>
+                                    <li>Unsupervised: K-Means Clustering.</li>
+                                </ul>
+                            </li>
+                            <li>Overfitting & underfitting.</li>
+                            <li>Model evaluation metrics (accuracy, precision, recall).</li>
+                        </ul>
+                        <div class="activity-box">
+                            Activity: Build a simple prediction model.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="git-network-outline"></ion-icon> Module 5: Neural Networks
+                        & Deep Learning (Weeks 7–8)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>What is a neural network? Neurons and layers.</li>
+                            <li>Activation functions (ReLU, Sigmoid).</li>
+                            <li>Introduction to CNNs for image tasks.</li>
+                            <li>Introduction to RNNs for sequence tasks.</li>
+                        </ul>
+                        <div class="activity-box">
+                            Activity: Train a simple image classifier.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="chatbubbles-outline"></ion-icon> Module 6: Natural Language
+                        Processing (Week 9)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Text preprocessing (tokenization, stemming, lemmatization).</li>
+                            <li>Sentiment analysis.</li>
+                            <li>Chatbots basics.</li>
+                            <li>Transformers overview (BERT, GPT).</li>
+                        </ul>
+                        <div class="activity-box">
+                            Activity: Build a basic chatbot.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="eye-outline"></ion-icon> Module 7: Computer Vision (Week
+                        10)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Image classification.</li>
+                            <li>Object detection (YOLO basics).</li>
+                            <li>Face recognition (OpenCV).</li>
+                        </ul>
+                        <div class="activity-box">
+                            Activity: Build an image recognition app.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="color-wand-outline"></ion-icon> Module 8: Generative AI
+                        (Week 11)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Text generation (using GPT models).</li>
+                            <li>Image generation (DALL·E, Stable Diffusion).</li>
+                            <li>Ethical considerations of generative AI.</li>
+                        </ul>
+                        <div class="activity-box">
+                            Activity: Create AI-generated content.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 9 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="rocket-outline"></ion-icon> Module 9: AI Project &
+                        Deployment (Week 12)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Choosing an AI problem to solve.</li>
+                            <li>Model training & testing.</li>
+                            <li>Deploying AI using Streamlit/Gradio.</li>
+                            <li>Future of AI & career paths.</li>
+                        </ul>
+                        <div class="activity-box">
+                            Activity: Final group project & presentation.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extra -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="construct-outline"></ion-icon> Extra: AI Tools & Frameworks
+                        (Ongoing)</h3>
+                    <div class="module-content">
+                        <ul>
+                            <li>Frameworks: TensorFlow, PyTorch, Scikit-learn, OpenCV.</li>
+                            <li>Tools: Google Colab, Jupyter Notebook, Hugging Face.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; text-align: center;">
+                    <a href="sam.html#contact" class="btn btn-primary"
+                        style="padding: 15px 40px; font-size: 18px;">Enroll Now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Sambhav</h3>
+                    <p>Empowering the next generation of tech leaders.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="sam.html">Home</a></li>
+                        <li><a href="sam.html#about">About</a></li>
+                        <li><a href="sam.html#courses">Courses</a></li>
+                    </ul>
+                </div>
+                <!-- ... existing footer content ... -->
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sambhav Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

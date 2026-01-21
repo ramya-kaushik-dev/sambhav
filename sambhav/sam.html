@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sambhav Foundation - Empowering Futures</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Sambhav</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#enrollment">Enrollment</a></li>
+                <li><a href="#contact" class="btn-nav">Contact Us</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-content">
+            <p class="hero-subtitle">Learn • Grow • Excel</p>
+            <h1 class="hero-title">Empowering <br> Futures with AI/ML & <br> Cybersecurity Training</h1>
+            <p class="hero-desc">
+                Join India's best affordable education platform for mastering skills that matter.
+            </p>
+            <div class="hero-buttons">
+                <a href="#courses" class="btn btn-primary">Explore Courses</a>
+                <!-- Changed to button triggering modal -->
+                <button onclick="openEnrollmentModal()" class="btn btn-secondary">Enroll Now</button>
+            </div>
+
+            <!-- Stats Grid Overlay -->
+
+
+            <!-- About Section -->
+            <section id="about" class="section about-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="title">About Sambhav Foundation</h2>
+                        <p class="subtitle">Empowering students through innovative learning & career growth and
+                            communities through skill development, education, and livelihood programs across India</p>
+                    </div>
+
+                    <div class="about-content">
+                        <div class="carousel-container">
+                            <div class="carousel-track">
+                                <div class="carousel-slide active">
+                                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                                        alt="Tech Education 1">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                                        alt="Collaborative Learning">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                                        alt="Brainstorming Session">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                                        alt="Library Study">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                                        alt="Seminar Training">
+                                </div>
+                            </div>
+                            <button class="carousel-btn prev-btn"><ion-icon
+                                    name="chevron-back-outline"></ion-icon></button>
+                            <button class="carousel-btn next-btn"><ion-icon
+                                    name="chevron-forward-outline"></ion-icon></button>
+                            <div class="carousel-dots">
+                                <span class="dot active" data-index="0"></span>
+                                <span class="dot" data-index="1"></span>
+                                <span class="dot" data-index="2"></span>
+                                <span class="dot" data-index="3"></span>
+                                <span class="dot" data-index="4"></span>
+                            </div>
+                        </div>
+                        <!-- Pill Stats Overlay or Underlay -->
+                    </div>
+
+                    <!-- Mission & Vision Styled Section -->
+                    <div class="mission-vision-styled">
+                        <div class="mv-styled-card">
+                            <div class="mv-card-icon mission-icon">
+                                <ion-icon name="rocket"></ion-icon>
+                            </div>
+                            <div class="mv-card-content">
+                                <h3>Our Mission</h3>
+                                <p>To envision a more equitable future where everyone has a chance to prosper through
+                                    sustainable livelihoods, quality education, and inclusive development.</p>
+                            </div>
+                        </div>
+
+                        <div class="mv-styled-card">
+                            <div class="mv-card-icon vision-icon">
+                                <ion-icon name="eye"></ion-icon>
+                            </div>
+                            <div class="mv-card-content">
+                                <h3>Our Vision</h3>
+                                <p>A world where underserved populations have access to opportunities that enable them
+                                    to thrive and contribute to society.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foundation Impact Grid -->
+                    <div class="foundation-impact-section">
+                        <h3 class="impact-title">Foundation Impact</h3>
+                        <div class="impact-grid">
+                            <div class="impact-card">
+                                <span class="impact-number">2.7M+</span>
+                                <span class="impact-label">Livelihoods <br> Enabled</span>
+                            </div>
+                            <div class="impact-card">
+                                <span class="impact-number">20K+</span>
+                                <span class="impact-label">Micro- <br> entrepreneurs</span>
+                            </div>
+                            <div class="impact-card">
+                                <span class="impact-number">2K+</span>
+                                <span class="impact-label">Employees</span>
+                            </div>
+                            <div class="impact-card">
+                                <span class="impact-number">12K+</span>
+                                <span class="impact-label">Pincodes Covered</span>
+                            </div>
+                        </div>
+                        <button class="carousel-btn tieups-next-btn"><ion-icon name="chevron-forward-outline"></ion-icon></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- removed duplicate Company Tie-ups section -->
+
+            <!-- Courses Section -->
+            <section id="courses" class="section courses-section">
+                <div class="container">
+                    <h2 class="section-title">Our Courses</h2>
+                    <p class="section-subtitle">Choose from our wide range of industry-standard courses.</p>
+
+                    <div class="courses-carousel-container">
+                        <div class="courses-track">
+                            <!-- Course 1: AI Productivity & Applications -->
+                            <div class="course-card">
+                                <div class="course-header-icon orange-bg">
+                                    <ion-icon name="bulb"></ion-icon>
+                                </div>
+                                <h3>AI Productivity & Applications</h3>
+                                <p class="course-desc">Leverage modern AI tools to boost workplace efficiency and
+                                    innovation.</p>
+
+                                <div class="course-details-list">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="time-outline"></ion-icon></div>
+                                        <span class="detail-label">Duration</span>
+                                        <span class="detail-value">3 Months</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="school-outline"></ion-icon></div>
+                                        <span class="detail-label">Level</span>
+                                        <span class="detail-value">Intermediate</span>
+                                    </div>
+                                </div>
+
+                                <a href="ai_productivity_course.html" class="course-details-btn">View Details</a>
+                                <a href="#enrollment" class="course-enroll-btn" style="margin-top: 0;">Enroll Now</a>
+                            </div>
+
+                            <!-- Course 2: Cyber Security -->
+                            <div class="course-card">
+                                <div class="course-header-icon orange-bg">
+                                    <ion-icon name="shield-checkmark"></ion-icon>
+                                </div>
+                                <h3>Cyber Security</h3>
+                                <p class="course-desc">Become a certified ethical hacker and security analyst with
+                                    expert training.</p>
+
+                                <div class="course-details-list">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="time-outline"></ion-icon></div>
+                                        <span class="detail-label">Duration</span>
+                                        <span class="detail-value">5 Months</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="school-outline"></ion-icon></div>
+                                        <span class="detail-label">Level</span>
+                                        <span class="detail-value">Intermediate</span>
+                                    </div>
+                                </div>
+
+                                <a href="cyber_security_course.html" class="course-details-btn">View Details</a>
+                                <a href="#enrollment" class="course-enroll-btn" style="margin-top: 0;">Enroll Now</a>
+                            </div>
+
+                            <!-- Course 3: Data Analytics -->
+                            <div class="course-card">
+                                <div class="course-header-icon orange-bg">
+                                    <ion-icon name="bar-chart"></ion-icon>
+                                </div>
+                                <h3>Data Analytics</h3>
+                                <p class="course-desc">Uncover insights from data and drive business decisions with
+                                    hands-on projects.</p>
+
+                                <div class="course-details-list">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="time-outline"></ion-icon></div>
+                                        <span class="detail-label">Duration</span>
+                                        <span class="detail-value">4 Months</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="school-outline"></ion-icon></div>
+                                        <span class="detail-label">Level</span>
+                                        <span class="detail-value">Beginner</span>
+                                    </div>
+                                </div>
+
+                                <a href="data_analytics_course.html" class="course-details-btn">View Details</a>
+                                <a href="#enrollment" class="course-enroll-btn" style="margin-top: 0;">Enroll Now</a>
+                            </div>
+
+                            <!-- Course 4: Digital Marketing -->
+                            <div class="course-card">
+                                <div class="course-header-icon blue-bg">
+                                    <ion-icon name="megaphone"></ion-icon>
+                                </div>
+                                <h3>Digital Marketing</h3>
+                                <p class="course-desc">Master SEO, social media strategies, and online advertising
+                                    campaigns.</p>
+
+                                <div class="course-details-list">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="time-outline"></ion-icon></div>
+                                        <span class="detail-label">Duration</span>
+                                        <span class="detail-value">3 Months</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="school-outline"></ion-icon></div>
+                                        <span class="detail-label">Level</span>
+                                        <span class="detail-value">Beginner</span>
+                                    </div>
+                                </div>
+
+                                <a href="digital_marketing_course.html" class="course-details-btn">View Details</a>
+                                <a href="#enrollment" class="course-enroll-btn" style="margin-top: 0;">Enroll Now</a>
+                            </div>
+
+                            <!-- Course 5: Retail Sales Associate -->
+                            <div class="course-card">
+                                <div class="course-header-icon orange-bg">
+                                    <ion-icon name="people"></ion-icon>
+                                </div>
+                                <h3>Retail Sales Associate</h3>
+                                <p class="course-desc">Learn customer service excellence, sales techniques, and retail
+                                    management.</p>
+
+                                <div class="course-details-list">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="time-outline"></ion-icon></div>
+                                        <span class="detail-label">Duration</span>
+                                        <span class="detail-value">2 Months</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="school-outline"></ion-icon></div>
+                                        <span class="detail-label">Level</span>
+                                        <span class="detail-value">Beginner</span>
+                                    </div>
+                                </div>
+
+                                <a href="retail_sales_associate_course.html" class="course-details-btn">View Details</a>
+                                <a href="#enrollment" class="course-enroll-btn" style="margin-top: 0;">Enroll Now</a>
+                            </div>
+
+                            <!-- Course 6: Data Entry Operator -->
+                            <div class="course-card">
+                                <div class="course-header-icon blue-bg">
+                                    <ion-icon name="keypad"></ion-icon>
+                                </div>
+                                <h3>Data Entry Operator</h3>
+                                <p class="course-desc">Enhance typing speed, accuracy, and office data management
+                                    skills.</p>
+
+                                <div class="course-details-list">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="time-outline"></ion-icon></div>
+                                        <span class="detail-label">Duration</span>
+                                        <span class="detail-value">2 Months</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="school-outline"></ion-icon></div>
+                                        <span class="detail-label">Level</span>
+                                        <span class="detail-value">Beginner</span>
+                                    </div>
+                                </div>
+
+                                <a href="#enrollment" class="course-enroll-btn">Enroll Now</a>
+                            </div>
+
+                            <!-- Course 7: CRM with AI -->
+                            <div class="course-card">
+                                <div class="course-header-icon blue-bg">
+                                    <ion-icon name="headset"></ion-icon>
+                                </div>
+                                <h3>CRM with AI (Voice/Non-Voice)</h3>
+                                <p class="course-desc">Master Customer Relationship Management enhanced by AI
+                                    technologies.</p>
+
+                                <div class="course-details-list">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="time-outline"></ion-icon></div>
+                                        <span class="detail-label">Duration</span>
+                                        <span class="detail-value">4 Months</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="school-outline"></ion-icon></div>
+                                        <span class="detail-label">Level</span>
+                                        <span class="detail-value">Beginner</span>
+                                    </div>
+                                </div>
+
+                                <a href="crm_course.html" class="course-details-btn">View Details</a>
+                                <a href="#enrollment" class="course-enroll-btn" style="margin-top: 0;">Enroll Now</a>
+                            </div>
+
+                            <!-- Course 8: Chat Executive with AI -->
+                            <div class="course-card">
+                                <div class="course-header-icon blue-bg">
+                                    <ion-icon name="chatbubbles"></ion-icon>
+                                </div>
+                                <h3>Chat Executive with AI</h3>
+                                <p class="course-desc">Master AI-assisted chat support, communication protocols, and
+                                    tools.</p>
+
+                                <div class="course-details-list">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="time-outline"></ion-icon></div>
+                                        <span class="detail-label">Duration</span>
+                                        <span class="detail-value">3 Months</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><ion-icon name="school-outline"></ion-icon></div>
+                                        <span class="detail-label">Level</span>
+                                        <span class="detail-value">Beginner</span>
+                                    </div>
+                                </div>
+
+                                <a href="#enrollment" class="course-enroll-btn">Enroll Now</a>
+                            </div>
+                        </div>
+
+                        <button class="carousel-btn courses-prev-btn"><ion-icon
+                                name="chevron-back-outline"></ion-icon></button>
+                        <button class="carousel-btn courses-next-btn"><ion-icon
+                                name="chevron-forward-outline"></ion-icon></button>
+
+                        <div class="courses-dots"></div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Facilities Section -->
+            <section id="facilities" class="section facilities-section">
+                <div class="container">
+                    <h2 class="section-title">Our Facilities</h2>
+                    <p class="section-subtitle">World-class infrastructure for a seamless learning experience.</p>
+
+                    <div class="facilities-carousel-container">
+                        <div class="facilities-track">
+                            <!-- Facility 1: Smart Classrooms -->
+                            <div class="facility-card">
+                                <div class="facility-icon">
+                                    <ion-icon name="easel-outline"></ion-icon>
+                                </div>
+                                <h3>Smart Classrooms</h3>
+                                <p>Equipped with modern projectors and audio systems for interactive learning.</p>
+                            </div>
+
+                            <!-- Facility 2: Modern Labs -->
+                            <div class="facility-card">
+                                <div class="facility-icon">
+                                    <ion-icon name="laptop-outline"></ion-icon>
+                                </div>
+                                <h3>Modern Labs</h3>
+                                <p>High-performance computers with the latest software for practical experience.</p>
+                            </div>
+
+                            <!-- Facility 3: E-Library -->
+                            <div class="facility-card">
+                                <div class="facility-icon">
+                                    <ion-icon name="library-outline"></ion-icon>
+                                </div>
+                                <h3>E-Library</h3>
+                                <p>24/7 access to thousands of digital books, journals, and learning resources.</p>
+                            </div>
+
+                            <!-- Facility 4: High-Speed Wi-Fi -->
+                            <div class="facility-card">
+                                <div class="facility-icon">
+                                    <ion-icon name="wifi-outline"></ion-icon>
+                                </div>
+                                <h3>High-Speed Wi-Fi</h3>
+                                <p>Seamless connectivity across the entire campus for uninterrupted learning.</p>
+                            </div>
+
+                            <!-- Facility 5: Student Lounge -->
+                            <div class="facility-card">
+                                <div class="facility-icon">
+                                    <ion-icon name="cafe-outline"></ion-icon>
+                                </div>
+                                <h3>Student Lounge</h3>
+                                <p>A comfortable space for relaxation, networking, and collaborative discussions.</p>
+                            </div>
+
+                            <!-- Facility 6: Career Center -->
+                            <div class="facility-card">
+                                <div class="facility-icon">
+                                    <ion-icon name="briefcase-outline"></ion-icon>
+                                </div>
+                                <h3>Career Center</h3>
+                                <p>Dedicated support for resume building, mock interviews, and placement assistance.</p>
+                            </div>
+                        </div>
+                        <button class="carousel-btn facilities-prev-btn"><ion-icon
+                                name="chevron-back-outline"></ion-icon></button>
+                        <button class="carousel-btn facilities-next-btn"><ion-icon
+                                name="chevron-forward-outline"></ion-icon></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Company Tie-Ups -->
+            <section class="section tieups-section">
+                <div class="container">
+                    <h2 class="section-title">Our <span class="highlight">Company Tie-Ups</span></h2>
+                    <p class="section-subtitle">We partner with top companies to ensure your career success.</p>
+
+                    <div class="tieups-carousel-container">
+                        <button class="carousel-btn tieups-prev-btn"><ion-icon name="chevron-back-outline"></ion-icon></button>
+                        <div class="tieups-track">
+                            <!-- Company 1: Vivo -->
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="logo-vimeo" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Vivo</h3>
+                                <p>Smartphone technology</p>
+                            </div>
+
+                            <!-- Company 2: Accenture -->
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="infinite-outline" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Accenture</h3>
+                                <p>Global professional services</p>
+                            </div>
+
+                            <!-- Company 3: Walmart -->
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="sparkles" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Walmart</h3>
+                                <p>Multinational retail corporation</p>
+                            </div>
+
+                            <!-- Company 4: Infosys -->
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="business-outline" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Infosys</h3>
+                                <p>IT consulting</p>
+                            </div>
+
+                            <!-- Company 5: TCS -->
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="terminal-outline" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>TCS</h3>
+                                <p>IT services</p>
+                            </div>
+
+                            <!-- Company 6: Wipro -->
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="globe-outline" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Wipro</h3>
+                                <p>Technology & process</p>
+                            </div>
+
+                            <!-- Duplicate for Seamless Infinite Loop -->
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="logo-vimeo" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Vivo</h3>
+                            </div>
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="infinite-outline" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Accenture</h3>
+                            </div>
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="sparkles" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Walmart</h3>
+                            </div>
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="business-outline" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Infosys</h3>
+                            </div>
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="terminal-outline" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>TCS</h3>
+                            </div>
+                            <div class="tieup-card">
+                                <div class="tieup-logo">
+                                    <ion-icon name="globe-outline" class="brand-brand-logo"></ion-icon>
+                                </div>
+                                <h3>Wipro</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="section contact-section">
+                <div class="container">
+                    <div class="contact-wrapper">
+                        <!-- Contact Info Side -->
+                        <div class="contact-info-box">
+                            <h2 class="contact-title">Get In Touch</h2>
+
+                            <div class="info-item">
+                                <div class="info-icon"><ion-icon name="mail"></ion-icon></div>
+                                <div class="info-text">
+                                    <h4>Manager's Email</h4>
+                                    <p>jayanth.j@thesambhav.org</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon"><ion-icon name="call"></ion-icon></div>
+                                <div class="info-text">
+                                    <h4>Phone Number</h4>
+                                    <p>+91 6361702720</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon"><ion-icon name="location"></ion-icon></div>
+                                <div class="info-text">
+                                    <h4>Branch Address</h4>
+                                    <p>Thibhadevi Complex,<br>1st floor,<br>14-46, 3rd Main Rd,<br>Srinivasnagar,
+                                        Banashankari,<br>Bengaluru, Karnataka 560085</p>
+                                </div>
+                            </div>
+
+                            <div class="qr-box">
+                                <div class="qr-code">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Thibhadevi%20Complex"
+                                        alt="Scan for Directions">
+                                    <span class="scan-me">Scan me!</span>
+                                </div>
+                                <div class="qr-text">
+                                    <h4>Scan for Directions</h4>
+                                    <p>Scan this QR code with your phone to get directions to our location instantly.
+                                    </p>
+                                    <a href="#" class="open-maps-link"><ion-icon name="open-outline"></ion-icon> Open in
+                                        Maps</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form Side -->
+                        <div class="contact-form-box">
+                            <h2 class="contact-title">Send us a Message</h2>
+                            <form class="contact-form">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" placeholder="Enter your full name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input type="email" placeholder="Enter your email" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Phone Number *</label>
+                                    <input type="tel" placeholder="Enter 10-digit phone number" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Course Interest *</label>
+                                    <select required>
+                                        <option value="" disabled selected>Select a course</option>
+                                        <option>Data Analytics</option>
+                                        <option>Digital Marketing</option>
+                                        <option>Retail Sales Associate</option>
+                                        <option>Data Entry Operator</option>
+                                        <option>AI Productivity & Applications</option>
+                                        <option>CRM with AI (Voice/Non-Voice)</option>
+                                        <option>Cyber Security</option>
+                                        <option>Chat Executive with AI</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Message *</label>
+                                    <textarea placeholder="Enter your message (10-500 characters)" required></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enrollment Section -->
+            <section id="enrollment" class="section enrollment-section">
+                <div class="container">
+                    <h2 class="section-title" style="text-align: center;">Enrollment Process</h2>
+
+                    <div class="enrollment-steps">
+                        <!-- Step 1 -->
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Choose Your Course</h3>
+                                <p>Select between AI/ML or Cybersecurity program based on your interest and career
+                                    goals.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Fill Enrollment Form</h3>
+                                <p>Complete the Google Form with your personal and educational details.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Document Verification</h3>
+                                <p>Submit required documents for verification process.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>Start Learning</h3>
+                                <p>Begin your classes as per the scheduled timetable.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="enrollment-cta">
+                        <h3>Ready to Start Your Journey?</h3>
+                        <!-- Link triggers the modal now -->
+                        <button onclick="openEnrollmentModal()" class="btn btn-primary btn-large">Enroll Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="container">
+                    <div class="footer-grid">
+                        <div class="footer-brand">
+                            <h3>Sambhav</h3>
+                            <p>Empowering the next generation of tech leaders.</p>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Quick Links</h4>
+                            <ul>
+                                <li><a href="#">Home</a></li>
+                                <li><a href="#about">About</a></li>
+                                <li><a href="#courses">Courses</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Resources</h4>
+                            <ul>
+                                <li><a href="#">Blog</a></li>
+                                <li><a href="#">Contact</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-social">
+                            <h4>Follow Us</h4>
+                            <div class="social-icons">
+                                <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                                <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                                <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
+                                <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2024 Sambhav Foundation. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+
+            <!-- Enrollment Modal -->
+            <div id="enrollmentModal" class="modal-overlay">
+                <div class="modal-content">
+                    <button class="modal-close" onclick="closeEnrollmentModal()"><ion-icon
+                            name="close-outline"></ion-icon></button>
+                    <div class="modal-header">
+                        <h2>Enrollment Form</h2>
+                        <p>Join Sambhav Foundation's course today!</p>
+                    </div>
+                    <form class="enrollment-form">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" name="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" name="phone" placeholder="Enter 10-digit number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email ID *</label>
+                            <input type="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Qualification *</label>
+                            <select name="qualification" required>
+                                <option value="" disabled selected>Select Qualification</option>
+                                <option>High School</option>
+                                <option>Intermediate/Diploma</option>
+                                <option>Graduate</option>
+                                <option>Post Graduate</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Interested Course *</label>
+                            <select name="course" required>
+                                <option value="" disabled selected>Select a course</option>
+                                <option>AI Productivity & Applications</option>
+                                <option>Cyber Security</option>
+                                <option>Data Analytics</option>
+                                <option>Digital Marketing</option>
+                                <option>Retail Sales Associate</option>
+                                <option>Data Entry Operator</option>
+                                <option>CRM with AI</option>
+                                <option>Chat Executive with AI</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Submit Enrollment</button>
+                    </form>
+                </div>
+            </div>
+
+            <script src="sam.js"></script>
+</body>
+
+</html>

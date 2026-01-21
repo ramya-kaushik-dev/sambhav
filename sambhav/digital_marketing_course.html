@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Marketing Course - Sambhav Foundation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .course-modules {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .module-card {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 0;
+        }
+
+        .module-card:last-child {
+            border-bottom: none;
+        }
+
+        .module-title {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-content ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .module-content li {
+            position: relative;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .module-content li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .activity-box {
+            background: rgba(249, 115, 22, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary-color);
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .learning-outcome-box {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--text-color);
+        }
+
+        .learning-outcome-box h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .program-objective {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Sambhav</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="sam.html">Home</a></li>
+                <li><a href="sam.html#about">About Us</a></li>
+                <li><a href="sam.html#courses">Courses</a></li>
+                <li><a href="sam.html#facilities">Facilities</a></li>
+                <li><a href="sam.html#enrollment">Enrollment</a></li>
+                <li><a href="sam.html#contact" class="btn-nav">Contact Us</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 400px; padding-bottom: 120px;">
+        <div class="container hero-content">
+            <p class="hero-subtitle">Beginner Level Curriculum</p>
+            <h1 class="hero-title" style="font-size: 48px;">Digital Marketing</h1>
+            <p class="hero-desc">
+                Master SEO, social media strategies, and online advertising campaigns to drive business growth.
+            </p>
+            <div
+                style="margin-top: 20px; font-weight: 600; color: var(--secondary-color); background: rgba(255,255,255,0.6); display: inline-block; padding: 10px 20px; border-radius: 50px;">
+                Total Duration: 3 Months
+            </div>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="course-modules">
+
+                <!-- Program Objective -->
+                <div class="program-objective">
+                    <h3 style="margin-bottom: 10px;">Program Objective</h3>
+                    <p>To provide a comprehensive understanding of digital marketing strategies, tools, and platforms,
+                        enabling learners to plan and execute effective online campaigns.</p>
+                </div>
+
+                <h2 style="text-align: center; margin: 40px 0 20px;">Detailed Syllabus</h2>
+
+                <!-- Module 1 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="desktop-outline"></ion-icon> Module 1: Course Orientation &
+                        Digital Readiness</h3>
+                    <div class="module-content">
+                        <p><strong>Objective:</strong> Prepare learners for the course, platforms, and digital learning
+                            environment.</p>
+                        <ul>
+                            <li>Course Introduction & Learning Objectives</li>
+                            <li>Learning Modes (F2F, VC, Self-Learning, Projects)</li>
+                            <li>SAHI App Registration & Portfolio (Job Aadhar, Resume, Job Search)</li>
+                            <li>Online Learning Etiquettes & Digital Literacy</li>
+                            <li>Using Smartphones & Basic Apps for Learning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="share-social-outline"></ion-icon> Module 2: Fundamentals of
+                        Digital Marketing</h3>
+                    <div class="module-content">
+                        <p><strong>Objective:</strong> Build a strong foundation in digital marketing concepts and
+                            industry awareness.</p>
+                        <ul>
+                            <li>Introduction to Digital Marketing</li>
+                            <li>Traditional vs Digital Marketing</li>
+                            <li>Customer Journey & Digital Touchpoints</li>
+                            <li>Digital Marketing Career Paths & Roles</li>
+                            <li>Industry Opportunities & Salary Insights</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="create-outline"></ion-icon> Module 3: Content & Social
+                        Media Marketing</h3>
+                    <div class="module-content">
+                        <p><strong>Objective:</strong> Understand content creation and social media platforms for
+                            business growth.</p>
+                        <ul>
+                            <li>Introduction to Content Marketing</li>
+                            <li>Types of Digital Content & Funnel-Based Content</li>
+                            <li>Social Media Marketing (SMM) Overview</li>
+                            <li>WhatsApp Business, Google Business & Facebook Pages</li>
+                            <li>Social Media Use Cases for Businesses</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="brush-outline"></ion-icon> Module 4: Social Media Strategy
+                        & Creative Design</h3>
+                    <div class="module-content">
+                        <p><strong>Objective:</strong> Enable learners to plan campaigns and create marketing creatives.
+                        </p>
+                        <ul>
+                            <li>Importance of Social Media Strategy</li>
+                            <li>Goal Setting, Audience Research & Budgeting</li>
+                            <li>Competitor Analysis</li>
+                            <li>Online Creative Tools (Canva, Photoshop, Freepik, etc.)</li>
+                            <li>Using Stock Images & Creative Commons</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="mail-outline"></ion-icon> Module 5: Email Marketing &
+                        Digital Communication</h3>
+                    <div class="module-content">
+                        <p><strong>Objective:</strong> Develop email marketing skills and professional digital
+                            communication.</p>
+                        <ul>
+                            <li>Introduction to Email Marketing</li>
+                            <li>Types of Email Campaigns</li>
+                            <li>Using Email Tools (Mailchimp)</li>
+                            <li>Email Writing & Etiquettes</li>
+                            <li>Professional Email Communication</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="search-outline"></ion-icon> Module 6: Search & Performance
+                        Marketing</h3>
+                    <div class="module-content">
+                        <p><strong>Objective:</strong> Train learners in organic and paid marketing channels.</p>
+                        <ul>
+                            <li>Search Engine Optimization (SEO) Fundamentals</li>
+                            <li>On-Page, Off-Page & Technical SEO</li>
+                            <li>Local & Mobile SEO</li>
+                            <li>Pay-Per-Click (PPC) Advertising Basics</li>
+                            <li>Campaign Tracking, Analytics & Optimization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="shield-checkmark-outline"></ion-icon> Module 7: Affiliate
+                        Marketing & Online Safety</h3>
+                    <div class="module-content">
+                        <p><strong>Objective:</strong> Introduce alternative marketing models and responsible digital
+                            behavior.</p>
+                        <ul>
+                            <li>Introduction to Affiliate Marketing</li>
+                            <li>Affiliate Networks & Strategy Development</li>
+                            <li>Content Creation for Affiliate Marketing</li>
+                            <li>Digital Safety & Online Ethics</li>
+                            <li>Identifying Online Risks & Safe Practices</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="module-card">
+                    <h3 class="module-title"><ion-icon name="briefcase-outline"></ion-icon> Module 8: Workplace Skills,
+                        Finance & Professional Development</h3>
+                    <div class="module-content">
+                        <p><strong>Objective:</strong> Prepare learners for real-world work environments and
+                            professionalism.</p>
+                        <ul>
+                            <li>Professional Behaviour & Workplace Etiquette</li>
+                            <li>Communication Skills & Active Listening</li>
+                            <li>Note-Taking Techniques (Physical & Digital)</li>
+                            <li>Workplace Health, Safety & Compliance</li>
+                            <li>Personal Finance & Digital Banking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Learning Outcome -->
+                <div class="learning-outcome-box">
+                    <h3><ion-icon name="medal-outline"></ion-icon> Learning Outcome</h3>
+                    <p>After completing this program, learners will be proficient in creating and executing digital
+                        marketing strategies, managing social media channels, optimizing content for search engines, and
+                        running paid ad campaigns.</p>
+                </div>
+
+                <div style="margin-top: 40px; text-align: center;">
+                    <a href="sam.html#enrollment" class="btn btn-primary"
+                        style="padding: 15px 40px; font-size: 18px;">Enroll Now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Sambhav</h3>
+                    <p>Empowering the next generation of tech leaders.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="sam.html">Home</a></li>
+                        <li><a href="sam.html#about">About</a></li>
+                        <li><a href="sam.html#courses">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="sam.html#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sambhav Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
